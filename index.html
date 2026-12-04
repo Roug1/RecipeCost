@@ -1,0 +1,3911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#216843" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Recipe Cost" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23216843'/%3E%3Ctext x='64' y='84' text-anchor='middle' font-size='64' font-family='Arial,sans-serif' font-weight='700' fill='%23FFFFFF'%3E%24%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23216843'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-size='90' font-family='Arial,sans-serif' font-weight='700' fill='%23FFFFFF'%3E%24%3C/text%3E%3C/svg%3E" />
+  <title>Recipe Cost</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAF9;
+      --border: #DCE2DC;
+      --border-strong: #BFC9BF;
+      --text: #1A221E;
+      --text-muted: #4C5A52;
+      --text-soft: #5A6960;
+      --primary: #216843;
+      --primary-hover: #185133;
+      --primary-soft: #E8F4ED;
+      --blue: #235B96;
+      --blue-soft: #EAF2FB;
+      --amber: #8E4B0A;
+      --amber-soft: #FEF5E6;
+      --danger: #B82E2E;
+      --danger-soft: #FDECEC;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --nav-h: 66px;
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E5EAE6;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 500px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      padding-bottom: calc(var(--nav-h) + 86px + var(--safe-b));
+    }
+
+    /* Calm, Clear Header — "Recipe Cost" */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+      flex: 1;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .top-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .top-btn.confirm-clear {
+      background: var(--danger-soft);
+      border-color: #E8A8A8;
+      color: var(--danger);
+    }
+
+    /* Main Content */
+    .main {
+      padding: 14px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Calm Clear Cards */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .helper-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    /* 3 Clear Mode Tabs inside Add Card */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 10px 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .mode-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Accessible Inputs (16px font prevents mobile auto-zoom) */
+    label.f-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-height: 44px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(33, 104, 70, 0.12);
+    }
+
+    textarea {
+      min-height: 124px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Remove distracting native number spin arrows */
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      text-decoration: none;
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:active { background: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border-strong); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 38px; padding: 7px 12px; font-size: 13.5px; }
+
+    .url-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Dynamic Quick-Add Food Tiles (Easy 1-tap adding!) */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .quick-tile {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 9px 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-height: 58px;
+    }
+
+    .quick-tile:active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .quick-ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .btn:focus-visible,
+    .top-btn:focus-visible,
+    .mode-tab:focus-visible,
+    .quick-tile:focus-visible,
+    .nav-item:focus-visible,
+    .chk:focus-visible,
+    .step-btn:focus-visible,
+    .edit-pill:focus-visible,
+    .scale-btn:focus-visible,
+    .alt-chip:focus-visible,
+    .check-price-btn:focus-visible,
+    .sticky-cta:focus-visible {
+      outline: 3px solid rgba(33, 104, 70, 0.45);
+      outline-offset: 2px;
+    }
+
+    .manual-grid-3 {
+      display: grid;
+      grid-template-columns: 84px 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* Status Message */
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.info { background: var(--blue-soft); color: var(--blue); }
+    .status.success { background: var(--primary-soft); color: var(--primary); }
+    .status.warn { background: var(--amber-soft); color: var(--amber); }
+    .status.error { background: var(--danger-soft); color: var(--danger); }
+
+    /* Recipe Name & Servings Card */
+    .recipe-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 100px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .recipe-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .scale-group {
+      display: inline-flex;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .scale-btn {
+      border: none;
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      min-height: 36px;
+    }
+
+    .scale-btn:last-child { border-right: none; }
+    .scale-btn.active { background: var(--primary); color: #fff; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .toolbar select {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      font-size: 14.5px;
+      padding: 8px 10px;
+      background: var(--surface);
+    }
+
+    /* Calm, Easy-to-Read Ingredient Card */
+    .ing-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 10px;
+      contain: layout style;
+    }
+
+    .ing-card.checked {
+      background: #F4F9F6;
+      border-color: #B4D8C1;
+    }
+
+    .ing-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chk {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .ing-card.checked .chk {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .ing-name-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ing-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .ing-card.checked .ing-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .ing-pack-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ing-total {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .edit-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    /* Alternative Options (Plain Language) */
+    .alt-box {
+      background: var(--amber-soft);
+      border: 1px solid #F3D9AD;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .alt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .alt-split-btn {
+      border: none;
+      background: none;
+      color: var(--amber);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .alt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .alt-chip {
+      border: 1.5px solid #D9B780;
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 32px;
+    }
+
+    .alt-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Clear Labeled Control Grid (Amount + Unit + Cost, then Store) */
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 110px 82px 1fr;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    @media (max-width: 380px) {
+      .ing-card { padding: 11px; }
+      .ctrl-row {
+        grid-template-columns: 104px 68px 1fr;
+        gap: 6px;
+      }
+      .stepper {
+        grid-template-columns: 26px 1fr 26px;
+      }
+      .stepper input {
+        font-size: 13.5px !important;
+        padding: 0 1px !important;
+      }
+      .field-compact {
+        padding: 6px 5px !important;
+        font-size: 14px !important;
+      }
+      .cost-input-wrap {
+        padding: 0 6px;
+      }
+      .cost-input-wrap input {
+        font-size: 14px !important;
+      }
+    }
+
+    .mini-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: 28px 1fr 28px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      overflow: hidden;
+      height: 40px;
+    }
+
+    .step-btn {
+      border: none;
+      background: #EEF2EE;
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-btn:active { background: var(--primary-soft); color: var(--primary); }
+
+    .stepper input {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 2px !important;
+      min-height: 0 !important;
+      height: 100%;
+      text-align: center;
+      font-size: 15px !important;
+      font-weight: 600;
+      box-shadow: none !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .field-compact {
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 6px 8px !important;
+      font-size: 15px !important;
+      border-radius: 9px !important;
+    }
+
+    .cost-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      padding: 0 9px;
+      height: 40px;
+      gap: 4px;
+    }
+
+    .cost-input-wrap:focus-within {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(33, 104, 70, 0.12);
+    }
+
+    .cost-input-wrap span {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cost-input-wrap input {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      min-height: 0 !important;
+      height: 100%;
+      font-size: 15px !important;
+      font-weight: 600;
+      box-shadow: none !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cost-mode-tag {
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      color: var(--text-soft) !important;
+      white-space: nowrap;
+    }
+
+    .store-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .store-row select {
+      flex: 1;
+      min-width: 0;
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 6px 10px !important;
+      font-size: 14.5px !important;
+      border-radius: 9px !important;
+    }
+
+    .check-price-btn {
+      height: 40px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--primary);
+      border-radius: 9px;
+      padding: 0 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .check-price-btn.loading { opacity: 0.65; }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-note.live { color: var(--primary); font-weight: 500; }
+    .price-note.saved { color: var(--primary); font-weight: 600; }
+    .price-note.checking { color: var(--blue); }
+    .price-note-txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .price-note a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    /* Costs Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+    }
+
+    .stat-box.accent {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stat-label { font-size: 12.5px; opacity: 0.85; margin-bottom: 4px; }
+    .stat-val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stat-sub { font-size: 12px; opacity: 0.82; margin-top: 3px; }
+
+    .store-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 12px;
+      contain: layout style;
+    }
+
+    .aisle-head {
+      padding: 6px 14px;
+      background: #F3F6F3;
+      border-bottom: 1px solid #E4EAE4;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .filter-pill {
+      flex: 1;
+      min-width: 130px;
+      min-height: 40px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .filter-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-pill:focus-visible {
+      outline: 3px solid rgba(33, 104, 70, 0.45);
+      outline-offset: 2px;
+    }
+
+    .budget-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .budget-input-box {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--surface-soft);
+      padding: 0 9px;
+      height: 38px;
+      width: 112px;
+      gap: 4px;
+    }
+
+    .budget-input-box input {
+      border: none !important;
+      background: transparent !important;
+      padding: 0 !important;
+      min-height: 0 !important;
+      height: 100%;
+      font-size: 14.5px !important;
+      font-weight: 700;
+      box-shadow: none !important;
+    }
+
+    .budget-pill {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .budget-pill.ok { background: var(--primary-soft); color: var(--primary); }
+    .budget-pill.over { background: var(--amber-soft); color: var(--amber); }
+
+    .sticky-budget {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .sticky-budget.ok { background: rgba(74, 222, 128, 0.22); color: #BBF7D0; }
+    .sticky-budget.over { background: rgba(251, 191, 36, 0.24); color: #FDE68A; }
+
+    /* Optional Large Text Mode (Autism-friendly readability) */
+    body.large-text { font-size: 18px; }
+    body.large-text .brand-title { font-size: 22px; }
+    body.large-text .card-label { font-size: 16px; }
+    body.large-text .f-label, body.large-text .helper-text { font-size: 15px; }
+    body.large-text .btn { min-height: 48px; font-size: 16.5px; }
+    body.large-text .mode-tab { min-height: 46px; font-size: 15px; }
+    body.large-text .quick-tile { font-size: 14.5px; min-height: 64px; }
+    body.large-text .ing-name { font-size: 18px; }
+    body.large-text .ing-total { font-size: 19px; }
+    body.large-text .mini-lbl { font-size: 13px; }
+    body.large-text .cost-row { padding: 13px 14px; }
+    body.large-text .nav-item { font-size: 13.5px; }
+    body.large-text .filter-pill { font-size: 15px; min-height: 44px; }
+
+    @media (max-width: 380px) {
+      body.large-text .mode-tab { font-size: 13.5px; padding: 8px 4px; }
+      body.large-text .quick-tile { font-size: 13px; padding: 8px 4px; }
+      body.large-text .sticky-total { font-size: 18px; }
+    }
+
+    .store-head {
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .store-name {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .store-addr { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .store-addr a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    .store-total { font-size: 17px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+
+    .cost-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid #EEF1EE;
+      cursor: pointer;
+    }
+    .cost-row:last-child { border-bottom: none; }
+    .cost-row.checked { opacity: 0.55; text-decoration: line-through; background: #F6FAF7; }
+
+    /* Sticky Bottom Total */
+    .sticky-bar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(var(--nav-h) + var(--safe-b) + 10px);
+      width: min(calc(100% - 24px), 476px);
+      background: #1B2922;
+      color: #fff;
+      border-radius: 14px;
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+      z-index: 30;
+    }
+
+    .sticky-meta { font-size: 12px; color: rgba(255, 255, 255, 0.78); }
+    .sticky-total { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .sticky-cta {
+      border: none;
+      background: #2E8B57;
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: min(100%, 500px);
+      height: calc(var(--nav-h) + var(--safe-b));
+      padding-bottom: var(--safe-b);
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 40;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
+
+    .nav-item.active { color: var(--primary); }
+    .nav-ico { font-size: 20px; line-height: 1; }
+
+    /* Saved & Stores rows */
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .export-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Modal Sheet */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 19, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 90;
+    }
+    .modal-bg.open { display: flex; }
+    .sheet {
+      background: var(--surface);
+      width: min(100%, 500px);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 18px 16px calc(20px + var(--safe-b));
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+
+    .field { margin-bottom: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+
+    .empty {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + var(--safe-b) + 82px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      background: #1B2922;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 110;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      max-width: calc(100% - 28px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+    .toast-undo {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .app { max-width: 100%; padding-bottom: 0; }
+      .bottom-nav, .sticky-bar, .no-print { display: none !important; }
+      .tab-panel { display: none !important; }
+      #tab-costs { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Clean Header: Recipe Cost -->
+    <header class="topbar">
+      <h1 class="brand-title">Recipe Cost</h1>
+      <div class="top-actions no-print">
+        <button type="button" class="top-btn" id="btnSave">Save</button>
+        <button type="button" class="top-btn" id="btnClear">Clear</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ==================== TAB 1: INGREDIENTS ==================== -->
+      <section id="tab-list" class="tab-panel active">
+        <!-- Step 1: Simple, Dynamic Recipe Input Card -->
+        <div class="card no-print">
+          <div class="mode-tabs" role="tablist" aria-label="How to add ingredients">
+            <button type="button" class="mode-tab active" role="tab" aria-selected="true" data-mode="url">🔗 Link</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="notes">📝 Paste List</button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="quick">➕ Add Item</button>
+          </div>
+
+          <!-- Mode A: Paste YouTube or Recipe Link -->
+          <div id="pane-url">
+            <label class="f-label" for="urlInput">Paste a YouTube video or recipe website link</label>
+            <div class="url-stack">
+              <input type="url" id="urlInput" placeholder="https://youtube.com/... or recipe link" autocomplete="off" />
+              <button type="button" class="btn btn-primary btn-block" id="btnExtract">Get Ingredients</button>
+            </div>
+          </div>
+
+          <!-- Mode B: Paste Price-Out Notes or Recipe Text -->
+          <div id="pane-notes" style="display:none;">
+            <label class="f-label" for="notesInput">Paste your recipe notes or ingredient list</label>
+            <textarea id="notesInput" placeholder="Example:&#10;Chicken pot pie&#10;1 rotisserie chicken (sams) 5.00&#10;1.25 lbs carrots 93 cents for recipe&#10;10 tbsp butter .77 cents"></textarea>
+            <div style="margin-top:9px;">
+              <button type="button" class="btn btn-primary btn-block" id="btnParseNotes">Organize My List</button>
+            </div>
+          </div>
+
+          <!-- Mode C: Dynamic Tap-to-Add Builder -->
+          <div id="pane-quick" style="display:none;">
+            <p class="helper-text">Tap a common food to add it right away, or type your own below:</p>
+            <div class="quick-grid" id="quickGrid"></div>
+            <div style="border-top:1px solid var(--border); padding-top:10px;">
+              <div class="field" style="margin-bottom:8px;">
+                <label class="f-label" for="qName">Ingredient name</label>
+                <input type="text" id="qName" placeholder="e.g., Rotisserie chicken, Carrots..." />
+              </div>
+              <div class="manual-grid-3">
+                <div>
+                  <label class="f-label" for="qQty">Amount</label>
+                  <input type="number" id="qQty" step="any" min="0" value="1" />
+                </div>
+                <div>
+                  <label class="f-label" for="qUnit">Unit</label>
+                  <select id="qUnit"></select>
+                </div>
+                <div>
+                  <label class="f-label" for="qPrice">Cost ($)</label>
+                  <input type="number" id="qPrice" step="0.01" min="0" placeholder="Auto" />
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="btnQuickAdd">Add to My List</button>
+            </div>
+          </div>
+
+          <div class="status" id="statusBox" role="status"></div>
+        </div>
+
+        <!-- Generated Automatically Once Ingredients Exist -->
+        <div id="recipeResults" style="display:none;">
+          <!-- Recipe Title & Servings -->
+          <div class="card">
+            <div class="recipe-top-grid">
+              <div>
+                <label class="f-label" for="titleInput">Recipe Name</label>
+                <input type="text" id="titleInput" placeholder="Name your recipe..." style="font-weight:700;" />
+              </div>
+              <div>
+                <label class="f-label" for="servingsInput">Servings</label>
+                <input type="number" id="servingsInput" min="1" max="200" value="4" style="text-align:center; font-weight:700;" />
+              </div>
+            </div>
+            <div class="recipe-summary-row">
+              <span style="font-size:13.5px; color:var(--text-muted); font-weight:600;" id="metaSub">0 ingredients · 4 servings</span>
+              <div class="scale-group" role="group" aria-label="Change recipe size">
+                <button type="button" class="scale-btn" data-scale="0.5">Half</button>
+                <button type="button" class="scale-btn active" data-scale="1">1×</button>
+                <button type="button" class="scale-btn" data-scale="2">2×</button>
+                <button type="button" class="scale-btn" data-scale="3">3×</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bulk Store Selector -->
+          <div class="toolbar no-print">
+            <select id="bulkStore" aria-label="Choose one store for all ingredients">
+              <option value="">Set one store for all...</option>
+              <option value="__auto__">Suggest best store for each</option>
+            </select>
+            <button type="button" class="btn btn-soft btn-sm" id="btnOpenAddModal">+ New</button>
+          </div>
+
+          <!-- Ingredient Cards -->
+          <div id="ingredientsList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: COST LIST ==================== -->
+      <section id="tab-costs" class="tab-panel">
+        <div id="costsEmpty" class="card empty">Add a recipe on the <strong>Ingredients</strong> tab to see your total cost by store.</div>
+        <div id="costsResults" style="display:none;">
+          <div class="summary-grid">
+            <div class="stat-box accent">
+              <div class="stat-label">Total Recipe Cost</div>
+              <div class="stat-val" id="kpiTotal">$0.00</div>
+              <div class="stat-sub" id="kpiTaxSub">Grocery tax 0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Each Serving</div>
+              <div class="stat-val" id="kpiServing">$0.00</div>
+              <div class="stat-sub" id="kpiWeightSub">0.0 lb · 0/0 checked</div>
+            </div>
+          </div>
+
+          <div class="card no-print">
+            <div class="card-label" style="margin-bottom:4px;">
+              <span>Share or Save List</span>
+              <label style="display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="txTax" style="width:18px; height:18px; accent-color:var(--primary);" />
+                +8.25% Tax
+              </label>
+            </div>
+            <div class="export-row">
+              <button type="button" class="btn btn-primary btn-sm" id="btnCopyList">Copy List</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnCsv">Excel CSV</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnPrint">Print</button>
+            </div>
+            <div class="budget-row">
+              <label for="budgetInput" style="font-size:13.5px; font-weight:600; color:var(--text-muted);">Budget (optional):</label>
+              <div class="budget-input-box">
+                <span style="font-weight:700; color:var(--text-muted);">$</span>
+                <input type="number" id="budgetInput" step="1" min="0" placeholder="None" aria-label="Optional budget in dollars" />
+              </div>
+              <span class="budget-pill" id="budgetStatus" style="display:none;"></span>
+            </div>
+          </div>
+
+          <div class="filter-bar no-print" role="group" aria-label="Shopping list view options">
+            <button type="button" class="filter-pill" id="btnHideChecked" aria-pressed="false">Hide checked</button>
+            <button type="button" class="filter-pill active" id="btnGroupAisle" aria-pressed="true">Group by aisle</button>
+          </div>
+
+          <div id="storeGroups"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: STORES & SAVED ==================== -->
+      <section id="tab-stores" class="tab-panel">
+        <div class="card">
+          <div class="card-label">
+            <span>Saved Recipes</span>
+            <span style="font-size:13px; color:var(--text-muted);" id="savedCount">0</span>
+          </div>
+          <div id="savedList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Add a Store</div>
+          <div class="field">
+            <label class="f-label" for="newStoreName">Store Name</label>
+            <input type="text" id="newStoreName" placeholder="e.g., Local Market" />
+          </div>
+          <div class="grid-2 field">
+            <div>
+              <label class="f-label" for="newStoreCity">City</label>
+              <input type="text" id="newStoreCity" placeholder="City, TX" />
+            </div>
+            <div>
+              <label class="f-label" for="newStoreAddr">Address (optional)</label>
+              <input type="text" id="newStoreAddr" placeholder="Street address" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btnAddStore">Save Store</button>
+        </div>
+
+        <div class="card">
+          <div class="card-label">My Stores</div>
+          <div id="storeDir"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Settings &amp; Backup</div>
+          <div class="list-row">
+            <div>
+              <div style="font-weight:700; font-size:15px;">Large Text</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">Bigger words and buttons for easy reading</div>
+            </div>
+            <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="chkLargeText" style="width:22px; height:22px; accent-color:var(--primary);" aria-label="Enable large text" />
+            </label>
+          </div>
+          <div class="list-row">
+            <div>
+              <div style="font-weight:700; font-size:15px;">My Saved Prices</div>
+              <div style="font-size:12.5px; color:var(--text-muted);" id="priceBookInfo">0 prices remembered automatically</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="btnResetPriceBook" style="min-height:36px;">Reset</button>
+          </div>
+          <div class="grid-2" style="margin-top:12px;">
+            <button type="button" class="btn btn-soft btn-sm" id="btnBackup">Download Backup</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnRestore">Restore Backup</button>
+          </div>
+          <input type="file" id="restoreFileInput" accept="application/json,.json" style="display:none;" />
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom Total Bar (appears only when list has items) -->
+    <div class="sticky-bar no-print" id="stickyBar" style="display:none;">
+      <div>
+        <div class="sticky-meta" id="stickyMeta">0 ingredients</div>
+        <div class="sticky-total" id="stickyTotal">$0.00</div>
+      </div>
+      <button type="button" class="sticky-cta" id="btnToCosts">See Cost List →</button>
+    </div>
+
+    <!-- Simple Bottom Navigation -->
+    <nav class="bottom-nav no-print" aria-label="Main navigation">
+      <button type="button" class="nav-item active" aria-current="page" data-tab="list">
+        <span class="nav-ico" aria-hidden="true">🥗</span>
+        <span>Ingredients</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="costs">
+        <span class="nav-ico" aria-hidden="true">💵</span>
+        <span>Cost List</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="stores">
+        <span class="nav-ico" aria-hidden="true">🏪</span>
+        <span>Stores</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Clean Edit / Add Ingredient Sheet -->
+  <div class="modal-bg" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="sheet">
+      <div class="card-label" style="margin-bottom:12px;">
+        <span id="modalHeading">Edit Ingredient</span>
+        <button type="button" class="top-btn" id="btnCloseModal" style="min-height:34px; padding:5px 12px;">Close</button>
+      </div>
+      <div class="field">
+        <label class="f-label" for="mName">Ingredient Name</label>
+        <input type="text" id="mName" placeholder="e.g., Chicken breast" />
+      </div>
+      <div class="field">
+        <label class="f-label" for="mAlts">Alternative Options (comma-separated, optional)</label>
+        <input type="text" id="mAlts" placeholder="e.g., Flank steak, Sirloin" />
+      </div>
+      <div class="grid-3 field">
+        <div>
+          <label class="f-label" for="mQty">Amount</label>
+          <input type="number" id="mQty" step="any" min="0" value="1" />
+        </div>
+        <div>
+          <label class="f-label" for="mUnit">Unit</label>
+          <select id="mUnit"></select>
+        </div>
+        <div>
+          <label class="f-label" for="mWeight">Pack Note</label>
+          <input type="text" id="mWeight" placeholder="e.g., 12 oz bag" />
+        </div>
+      </div>
+      <div class="grid-2 field">
+        <div>
+          <label class="f-label" for="mStore">Store</label>
+          <select id="mStore"></select>
+        </div>
+        <div>
+          <label class="f-label" for="mPrice">Cost ($ USD)</label>
+          <input type="number" id="mPrice" step="0.01" min="0" placeholder="0.00" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="f-label" for="mMode">How is the cost counted?</label>
+        <select id="mMode">
+          <option value="flat">Total cost for this ingredient in recipe</option>
+          <option value="unit">Cost per unit / lb (Cost × Amount)</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="btnSaveModal" style="flex:1;">Save</button>
+        <a class="btn btn-outline" id="btnSearchPrice" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Store ↗</a>
+        <button type="button" class="btn btn-danger" id="btnDeleteModal" style="display:none;">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         1. LOCAL STORES & QUICK-ADD FOODS
+         ========================================================= */
+      const DEFAULT_STORES = [
+        { id: 'sams-sherman', name: "Sam's Club #6350", fullName: "Sam's Club #6350", group: 'Warehouse Club', address: '3333 N US Hwy 75, Sherman, TX 75090', note: 'Bulk meats, produce & pantry', color: '#0058A3', domain: 'samsclub.com', liveMode: 'sams', searchUrl: 'https://www.samsclub.com/search?q=' },
+        { id: 'brookshires', name: "Brookshire's", fullName: "Brookshire's", group: 'Supermarkets', address: '11205 N State Hwy 289, TX 75076', note: 'Produce, meats & groceries', color: '#216843', domain: 'brookshires.com', liveMode: 'ddg', searchUrl: 'https://www.brookshires.com/sm/pickup/rsid/1/results?q=' },
+        { id: 'walmart-denison', name: 'Walmart (Denison)', fullName: 'Walmart Supercenter (Denison)', group: 'Supermarkets', address: '201 N US Hwy 75, Denison, TX 75020', note: 'Full grocery & produce', color: '#0071DC', domain: 'walmart.com', liveMode: 'walmart', searchUrl: 'https://www.walmart.com/search?q=' },
+        { id: 'walmart-sherman', name: 'Walmart (Sherman)', fullName: 'Walmart Supercenter (Sherman)', group: 'Supermarkets', address: '401 E US Hwy 82, Sherman, TX 75092', note: 'Full grocery & produce', color: '#0B5ED7', domain: 'walmart.com', liveMode: 'walmart', searchUrl: 'https://www.walmart.com/search?q=' },
+        { id: 'aldi-sherman', name: 'ALDI', fullName: 'ALDI (Sherman)', group: 'Supermarkets', address: '3201 N Hwy 75, Ste 104, Sherman, TX 75090', note: 'Budget produce & staples', color: '#D95D39', domain: 'aldi.us', liveMode: 'ddg', searchUrl: 'https://www.aldi.us/results?q=' },
+        { id: 'kroger-sherman', name: 'Kroger', fullName: 'Kroger (Sherman)', group: 'Supermarkets', address: '1820 N Loy Lake Rd, Sherman, TX 75090', note: 'Supermarket & fresh produce', color: '#1D4ED8', domain: 'kroger.com', liveMode: 'ddg', searchUrl: 'https://www.kroger.com/search?query=' },
+        { id: 'albertsons-denison', name: 'Albertsons', fullName: 'Albertsons (Denison)', group: 'Supermarkets', address: '200 W Crawford St, Denison, TX 75020', note: 'Produce, deli & butcher', color: '#0284C7', domain: 'albertsons.com', liveMode: 'ddg', searchUrl: 'https://www.albertsons.com/shop/search-results.html?q=' },
+        { id: 'target-sherman', name: 'Target', fullName: 'Target (Sherman)', group: 'Supermarkets', address: '4160 Town Center Dr, Sherman, TX 75092', note: 'Pantry, dairy & essentials', color: '#CC0000', domain: 'target.com', liveMode: 'ddg', searchUrl: 'https://www.target.com/s?searchTerm=' },
+        { id: 'la-michoacana', name: 'La Michoacana', fullName: 'La Michoacana Meat Market', group: 'Local Markets', address: '1000 N Travis St, Ste E, Sherman, TX 75090', note: 'Fresh produce, herbs, chiles & butcher', color: '#B8332A', domain: '', liveMode: 'ref', searchUrl: 'https://www.google.com/search?q=La+Michoacana+Sherman+' },
+        { id: 'texoma-market', name: 'Texoma Market', fullName: 'Texoma Market & Trading Post', group: 'Local Markets', address: 'Hwy 289, TX 75076', note: 'Local meats & specialty goods', color: '#8C4A27', domain: '', liveMode: 'ref', searchUrl: 'https://www.google.com/search?q=Texoma+Market+' },
+        { id: 'sherman-farmers', name: 'Farmers Market', fullName: 'Sherman Farmers Market', group: 'Local Markets', address: 'Houston & Crockett St, Sherman, TX 75090', note: 'Seasonal veggies, eggs & honey', color: '#4D7C0F', domain: '', liveMode: 'ref', searchUrl: 'https://www.google.com/search?q=Sherman+Farmers+Market+' }
+      ];
+
+      const QUICK_FOODS = [
+        { icon: '🍗', name: 'Chicken', qty: 1, unit: 'lb' },
+        { icon: '🥩', name: 'Ground beef', qty: 1, unit: 'lb' },
+        { icon: '🧅', name: 'Onion', qty: 1, unit: 'ea' },
+        { icon: '🥕', name: 'Carrots', qty: 1, unit: 'lb' },
+        { icon: '🧄', name: 'Garlic', qty: 1, unit: 'ea' },
+        { icon: '🫑', name: 'Bell pepper', qty: 1, unit: 'ea' },
+        { icon: '🍅', name: 'Tomatoes', qty: 1, unit: 'lb' },
+        { icon: '🧈', name: 'Butter', qty: 1, unit: 'pkg' },
+        { icon: '🥛', name: 'Milk', qty: 1, unit: 'cup' },
+        { icon: '🧀', name: 'Cheese', qty: 8, unit: 'oz' },
+        { icon: '🌾', name: 'Flour', qty: 1, unit: 'cup' },
+        { icon: '🥚', name: 'Eggs', qty: 1, unit: 'pkg' }
+      ];
+
+      const UNITS = [
+        { v: 'ea', l: 'each', g: 0 },
+        { v: 'lb', l: 'lb', g: 453.592 },
+        { v: 'oz', l: 'oz', g: 28.3495 },
+        { v: 'g', l: 'g', g: 1 },
+        { v: 'kg', l: 'kg', g: 1000 },
+        { v: 'cup', l: 'cup', g: 0 },
+        { v: 'tbsp', l: 'tbsp', g: 0 },
+        { v: 'tsp', l: 'tsp', g: 0 },
+        { v: 'bunch', l: 'bunch', g: 0 },
+        { v: 'pkg', l: 'pack', g: 0 },
+        { v: 'bag', l: 'bag', g: 0 },
+        { v: 'can', l: 'can', g: 0 },
+        { v: 'jar', l: 'jar', g: 0 },
+        { v: 'L', l: 'L', g: 1000 },
+        { v: 'ml', l: 'ml', g: 1 }
+      ];
+
+      const HINTS = [
+        { k: ['rotisserie chicken'], store: 'sams-sherman', price: 4.98, mode: 'flat' },
+        { k: ['chicken', 'pollo', 'pechuga', 'breast', 'thigh', 'turkey'], store: 'sams-sherman', price: 3.49, mode: 'unit' },
+        { k: ['skirt', 'flank', 'arrachera', 'carne asada', 'steak', 'ribeye', 'sirloin'], store: 'la-michoacana', price: 8.99, mode: 'unit' },
+        { k: ['beef', 'ground beef', 'chuck', 'brisket', 'roast', 'res'], store: 'sams-sherman', price: 5.49, mode: 'unit' },
+        { k: ['pork', 'bacon', 'chorizo', 'sausage', 'ham', 'cerdo'], store: 'sams-sherman', price: 4.49, mode: 'unit' },
+        { k: ['shrimp', 'salmon', 'tilapia', 'fish', 'tuna'], store: 'sams-sherman', price: 7.99, mode: 'unit' },
+        { k: ['cilantro', 'parsley', 'basil', 'mint', 'thyme', 'rosemary', 'green onion', 'scallion'], store: 'brookshires', price: 1.49, mode: 'flat' },
+        { k: ['jalapeno', 'jalapeño', 'serrano', 'poblano', 'habanero', 'chile', 'tomatillo'], store: 'la-michoacana', price: 1.49, mode: 'unit' },
+        { k: ['avocado', 'aguacate'], store: 'aldi-sherman', price: 0.99, mode: 'unit' },
+        { k: ['lime', 'lemon', 'limon', 'limón'], store: 'la-michoacana', price: 0.45, mode: 'unit' },
+        { k: ['tomato', 'roma', 'jitomate'], store: 'brookshires', price: 1.59, mode: 'unit' },
+        { k: ['onion', 'shallot', 'cebolla'], store: 'brookshires', price: 1.19, mode: 'unit' },
+        { k: ['garlic', 'ajo'], store: 'brookshires', price: 0.75, mode: 'flat' },
+        { k: ['bell pepper'], store: 'brookshires', price: 1.00, mode: 'unit' },
+        { k: ['celery', 'carrot', 'pea', 'peas', 'potato', 'papa', 'broccoli', 'spinach', 'lettuce', 'cabbage', 'mushroom', 'zucchini', 'corn'], store: 'brookshires', price: 1.49, mode: 'flat' },
+        { k: ['butter', 'mantequilla'], store: 'sams-sherman', price: 3.98, mode: 'flat' },
+        { k: ['half and half', 'heavy cream', 'sour cream', 'whipping cream', 'crema', 'yogurt'], store: 'walmart-denison', price: 2.48, mode: 'flat' },
+        { k: ['cheese', 'parmesan', 'mozzarella', 'cheddar', 'queso'], store: 'sams-sherman', price: 4.48, mode: 'flat' },
+        { k: ['milk', 'leche', 'egg', 'huevo'], store: 'aldi-sherman', price: 3.29, mode: 'flat' },
+        { k: ['tortilla', 'bread', 'bun', 'roll', 'bolillo'], store: 'la-michoacana', price: 2.99, mode: 'flat' },
+        { k: ['pasta', 'fettuccine', 'spaghetti', 'penne', 'rice', 'bean', 'flour', 'sugar'], store: 'walmart-denison', price: 1.98, mode: 'flat' },
+        { k: ['water', 'ice water'], store: 'walmart-denison', price: 0.00, mode: 'flat' },
+        { k: ['oil', 'vinegar', 'broth', 'stock', 'stalk', 'caldo', 'sauce', 'salsa', 'tomato paste', 'diced tomato', 'soy sauce'], store: 'walmart-denison', price: 2.29, mode: 'flat' },
+        { k: ['salt', 'sal'], store: 'walmart-denison', price: 0.05, mode: 'flat' },
+        { k: ['pepper', 'cumin', 'oregano', 'paprika', 'chili powder', 'garlic powder', 'seasoning', 'seasonings'], store: 'walmart-denison', price: 1.00, mode: 'flat' }
+      ];
+
+      /* =========================================================
+         2. STATE, PREFS, PERSONAL PRICE BOOK & STORAGE
+         ========================================================= */
+      const KEYS = {
+        cur: 'rc_v5_current',
+        saved: 'rc_v3_saved',
+        stores: 'rc_v3_stores',
+        priceBook: 'rc_v5_pricebook',
+        prefs: 'rc_v5_prefs'
+      };
+      let state = { savedId: null, title: '', url: '', servings: 4, baseServings: 4, scale: 1, txTax: false, budget: null, items: [] };
+      let prefs = { largeText: false, hideChecked: false, groupAisle: true };
+      let priceBook = {};
+      let customStores = [];
+      let savedRecipes = [];
+      let editingId = null;
+      let activeTab = 'list';
+      let clearConfirmTimer = null;
+      let lastUndoAction = null;
+      let saveStateTimer = null;
+      let saveBookTimer = null;
+
+      const uid = () => 'i_' + Math.random().toString(36).slice(2, 9);
+      const getStores = () => [...DEFAULT_STORES, ...customStores];
+      const normalizeStoreId = (id) => id === 'brookshires-pottsboro' ? 'brookshires' : id;
+      const getStore = (id) => {
+        const nid = normalizeStoreId(id);
+        return getStores().find(s => s.id === nid) || DEFAULT_STORES[0];
+      };
+      const fmt = (n) => '$' + (Number(n) || 0).toFixed(2);
+
+      function sanitizeItems(items) {
+        if (!Array.isArray(items)) return [];
+        return items.filter(Boolean).map(it => ({
+          ...it,
+          storeId: normalizeStoreId(it.storeId || DEFAULT_STORES[0].id),
+          alternatives: Array.isArray(it.alternatives) ? it.alternatives : [],
+          baseQty: typeof it.baseQty === 'number' ? it.baseQty : (Number(it.qty) || 1),
+          basePrice: typeof it.basePrice === 'number' ? it.basePrice : (Number(it.price) || 0)
+        }));
+      }
+
+      function priceBookKey(name, storeId) {
+        const norm = buildGroceryQuery(name).toLowerCase().trim();
+        return norm ? `${normalizeStoreId(storeId || DEFAULT_STORES[0].id)}::${norm}` : '';
+      }
+
+      function getSavedPrice(name, storeId) {
+        const k = priceBookKey(name, storeId);
+        return k && priceBook[k] ? priceBook[k] : null;
+      }
+
+      function savePriceBook() {
+        clearTimeout(saveBookTimer);
+        saveBookTimer = null;
+        try { localStorage.setItem(KEYS.priceBook, JSON.stringify(priceBook)); } catch (_) {}
+      }
+
+      function savePriceBookDebounced() {
+        clearTimeout(saveBookTimer);
+        saveBookTimer = setTimeout(savePriceBook, 300);
+      }
+
+      function rememberUserPrice(item) {
+        if (!item || !item.name) return;
+        const p = Number(item.price);
+        if (isNaN(p) || p < 0) return;
+        const k = priceBookKey(item.name, item.storeId);
+        if (!k) return;
+        const mode = item.priceMode || 'flat';
+        const baseP = mode === 'flat' ? (p / (state.scale || 1)) : p;
+        priceBook[k] = {
+          price: Number(baseP.toFixed(2)),
+          priceMode: mode,
+          name: item.name,
+          updated: Date.now()
+        };
+        savePriceBookDebounced();
+      }
+
+      function savePrefs() {
+        try { localStorage.setItem(KEYS.prefs, JSON.stringify(prefs)); } catch (_) {}
+      }
+
+      function applyPrefs() {
+        document.body.classList.toggle('large-text', !!prefs.largeText);
+        const chk = document.getElementById('chkLargeText');
+        if (chk) chk.checked = !!prefs.largeText;
+        const btnHide = document.getElementById('btnHideChecked');
+        if (btnHide) {
+          btnHide.classList.toggle('active', !!prefs.hideChecked);
+          btnHide.setAttribute('aria-pressed', prefs.hideChecked ? 'true' : 'false');
+          btnHide.textContent = prefs.hideChecked ? '✓ Hiding checked' : 'Hide checked';
+        }
+        const btnAisle = document.getElementById('btnGroupAisle');
+        if (btnAisle) {
+          btnAisle.classList.toggle('active', !!prefs.groupAisle);
+          btnAisle.setAttribute('aria-pressed', prefs.groupAisle ? 'true' : 'false');
+        }
+      }
+
+      function loadStorage() {
+        try {
+          const cs = localStorage.getItem(KEYS.stores);
+          if (cs) customStores = JSON.parse(cs);
+          const sr = localStorage.getItem(KEYS.saved);
+          if (sr) savedRecipes = JSON.parse(sr);
+          const pb = localStorage.getItem(KEYS.priceBook);
+          if (pb) {
+            const parsedPb = JSON.parse(pb);
+            if (parsedPb && typeof parsedPb === 'object') priceBook = parsedPb;
+          }
+          const pr = localStorage.getItem(KEYS.prefs);
+          if (pr) {
+            const parsedPr = JSON.parse(pr);
+            if (parsedPr && typeof parsedPr === 'object') prefs = { ...prefs, ...parsedPr };
+          }
+          const cur = localStorage.getItem(KEYS.cur);
+          if (cur) {
+            const parsed = JSON.parse(cur);
+            state = {
+              ...state,
+              ...parsed,
+              budget: (parsed.budget !== null && parsed.budget !== undefined && !isNaN(Number(parsed.budget)) && Number(parsed.budget) > 0) ? Number(parsed.budget) : null,
+              baseServings: Number(parsed.baseServings) || Number(parsed.servings) || 4,
+              items: sanitizeItems(parsed.items)
+            };
+          }
+        } catch (_) {}
+      }
+      const saveState = () => {
+        clearTimeout(saveStateTimer);
+        saveStateTimer = null;
+        try { localStorage.setItem(KEYS.cur, JSON.stringify(state)); } catch (_) {}
+      };
+      const saveStateDebounced = () => {
+        clearTimeout(saveStateTimer);
+        saveStateTimer = setTimeout(saveState, 250);
+      };
+      const saveStores = () => { try { localStorage.setItem(KEYS.stores, JSON.stringify(customStores)); } catch (_) {} };
+      const saveRecipes = () => { try { localStorage.setItem(KEYS.saved, JSON.stringify(savedRecipes)); } catch (_) {} };
+      window.addEventListener('pagehide', () => {
+        if (saveStateTimer) saveState();
+        if (saveBookTimer) savePriceBook();
+      });
+
+      /* =========================================================
+         3. SMART INGREDIENT & PRICE-OUT NOTE PARSER
+         ========================================================= */
+      const FRACTIONS = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8', '⅜': '3/8', '⅝': '5/8', '⅞': '7/8' };
+
+      const UNIT_MAP = {
+        lb: 'lb', lbs: 'lb', pound: 'lb', pounds: 'lb', libra: 'lb', libras: 'lb',
+        oz: 'oz', ounce: 'oz', ounces: 'oz', onza: 'oz', onzas: 'oz',
+        kg: 'kg', kilo: 'kg', kilos: 'kg', kilogram: 'kg', kilograms: 'kg',
+        g: 'g', gr: 'g', grs: 'g', gram: 'g', grams: 'g', gramo: 'g', gramos: 'g',
+        l: 'L', lt: 'L', lts: 'L', liter: 'L', liters: 'L', litre: 'L', litro: 'L', litros: 'L',
+        ml: 'ml', milliliter: 'ml', milliliters: 'ml',
+        cup: 'cup', cups: 'cup', taza: 'cup', tazas: 'cup',
+        tbsp: 'tbsp', tbs: 'tbsp', tablespoon: 'tbsp', tablespoons: 'tbsp', cda: 'tbsp', cdas: 'tbsp', cucharada: 'tbsp', cucharadas: 'tbsp',
+        tsp: 'tsp', teaspoon: 'tsp', teaspoons: 'tsp', cdta: 'tsp', cdtas: 'tsp', cucharadita: 'tsp', cucharaditas: 'tsp',
+        ea: 'ea', each: 'ea', pc: 'ea', pcs: 'ea', piece: 'ea', pieces: 'ea', pza: 'ea', pzas: 'ea', pieza: 'ea', piezas: 'ea',
+        clove: 'ea', cloves: 'ea', diente: 'ea', dientes: 'ea', head: 'ea', heads: 'ea', bulb: 'ea',
+        bunch: 'bunch', bunches: 'bunch', manojo: 'bunch', manojos: 'bunch', sprig: 'bunch', sprigs: 'bunch',
+        pkg: 'pkg', pack: 'pkg', packs: 'pkg', package: 'pkg', packages: 'pkg', box: 'pkg', stick: 'pkg', sticks: 'pkg', paq: 'pkg', paquete: 'pkg', paquetes: 'pkg',
+        bag: 'bag', bags: 'bag', bolsa: 'bag', bolsas: 'bag',
+        can: 'can', cans: 'can', tin: 'can', lata: 'can', latas: 'can',
+        jar: 'jar', jars: 'jar', bottle: 'jar', bottles: 'jar', botella: 'jar', frasco: 'jar'
+      };
+
+      const UNIT_RE = /\b(lb|lbs|pound|pounds|oz|ounce|ounces|kg|kilo|kilos|g|gr|grs|gram|grams|gramo|gramos|ml|liter|liters|litro|litros|cup|cups|tbsp|tablespoon|tablespoons|tsp|teaspoon|teaspoons|clove|cloves|bunch|bunches|pinch|dash|can|cans|jar|pkg|pack|package|slice|slices|stick|sticks|sprig|head|bag|bottle|taza|tazas|cda|cdas|cucharada|cucharadas|cdta|cdtas|cucharadita|cucharaditas|manojo|manojos|pza|pzas|pieza|piezas|diente|dientes|lata|latas|paquete|paquetes|libra|libras|onza|onzas|bolsa|ramita|ramitas|hoja|hojas|barra|barras)\b/i;
+
+      const FOOD_RE = /\b(chicken|rotisserie|beef|pork|steak|bacon|sausage|shrimp|salmon|fish|turkey|lamb|duck|ham|eggs?|butter|milk|cream|half\s+and\s+half|cheese|parmesan|cheddar|mozzarella|yogurt|flour|sugar|salt|peppers?|bell\s+peppers?|oil|olive|vinegar|garlic|onions?|shallots?|tomatoe?s?|potatoe?s?|carrots?|celery|peas?|broccoli|spinach|lettuce|cabbage|avocados?|limes?|lemons?|oranges?|apples?|bananas?|mangoe?s?|pineapple|cilantro|parsley|basil|oregano|rosemary|thyme|cumin|paprika|chilis?|chiles?|pasillas?|anchos?|guajillos?|mulatos?|arbol|chipotles?|serranos?|poblanos?|habaneros?|jalapeñ?os?|rice|pasta|noodles?|spaghetti|fettuccine|linguine|bread|tortillas?|bolillos?|galletas?|beans?|lentils?|chickpeas?|broth|stock|stalk|sauce|honey|mustard|soy|ginger|cinnamon|cloves?|nutmeg|vanilla|baking|yeast|corn|cornstarch|mushrooms?|zucchini|squash|pumpkin|almonds?|peanuts?|walnuts?|pecans?|sesame|raisins?|chocolate|cocoa|wine|beer|water|ice\s+water|seasonings?|pie\s+crust|pie\s+pan|pollo|pechugas?|muslos?|res|carne|cerdo|puerco|costillas?|chambarete|arrachera|bistec|tocino|chorizo|jam[oó]n|salchichas?|pescado|camar[oó]n|camarones|at[uú]n|cebollas?|ajos?|jitomates?|tomates?|tomatillos?|lim[oó]n|limones|naranjas?|pl[aá]tanos?|aguacates?|quesos?|crema|mantequilla|manteca|leche|huevos?|arroz|frijol(?:es)?|lentejas?|garbanzos?|aceite|vinagre|sal|pimienta|az[uú]car|piloncillo|harina|maicena|canela|clavos?|comino|or[eé]gano|laurel|tomillo|mejorana|achiote|epazote|hierbabuena|perejil|ajonjol[ií]|cacahuates?|almendras?|nuez|nueces|pasas?|caldo|consom[eé]|nopal(?:es)?|chayotes?|calabazas?|calabacitas?|elotes?|papas?|zanahorias?|repollo|col|lechuga|espinacas?|br[oó]coli|champiñ[oó]n|champiñones|pan|salsa|pur[eé]|agua|vino|cerveza|miel|vainilla)\b/i;
+
+      function normalizeMarkdownLine(raw) {
+        return String(raw || '')
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, ' $1 ')
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+          .replace(/([a-zA-Z0-9])(\()/g, '$1 $2')
+          .replace(/(\))([a-zA-Z])/g, '$1 $2')
+          .replace(/[*_~`]+/g, '')
+          .replace(/^\s*(?:[-*+•▪▫▸▹➤►–—✓✔☐☑✅▢□⬜]\s*|\[\s*[xX ]?\s*\]\s*)+/g, '')
+          .replace(/^\d+[.)]\s+(?=[a-zA-Z0-9¼½¾⅓⅔⅛])/, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function parseNum(str) {
+        if (!str) return null;
+        const s = str.trim().replace(',', '.');
+        if (/^\d*(?:\.\d+)?\s*(?:[-–]|to|a)\s*\d*(?:\.\d+)?$/i.test(s) && /[-–]|to|a/i.test(s)) {
+          const parts = s.split(/(?:[-–]|to|a)/i).map(p => parseFloat(p.trim())).filter(x => !isNaN(x));
+          return parts.length ? Math.max(...parts) : null;
+        }
+        const mixed = s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+        if (mixed) return parseInt(mixed[1], 10) + parseInt(mixed[2], 10) / parseInt(mixed[3], 10);
+        const frac = s.match(/^(\d+)\/(\d+)$/);
+        if (frac) return parseInt(frac[1], 10) / parseInt(frac[2], 10);
+        const n = parseFloat(s);
+        return isNaN(n) ? null : n;
+      }
+
+      function hasKeyword(text, kw) {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(?:^|[^a-zA-Záéíóúñ])${escaped}(?:e?s)?(?:$|[^a-zA-Záéíóúñ])`, 'i').test(text);
+      }
+
+      function guessMeta(name, unit, explicitPrice, explicitStore) {
+        let storeId = explicitStore || null;
+        for (const h of HINTS) {
+          if (h.k.some(k => hasKeyword(name, k))) {
+            const finalStore = storeId || h.store;
+            if (explicitPrice !== null && explicitPrice >= 0) {
+              return { storeId: finalStore, price: Number(explicitPrice.toFixed(2)), priceMode: 'flat' };
+            }
+            let mode = h.mode;
+            let price = h.price;
+            if (['g', 'ml', 'tbsp', 'tsp', 'cup'].includes(unit)) mode = 'flat';
+            else if (unit === 'oz' && mode === 'unit') {
+              price = Number((h.price / 16).toFixed(2));
+              if (price < 0.15) { mode = 'flat'; price = h.price; }
+            }
+            return { storeId: finalStore, price: Number(price.toFixed(2)), priceMode: mode };
+          }
+        }
+        if (explicitPrice !== null && explicitPrice >= 0) {
+          return { storeId: storeId || 'walmart-denison', price: Number(explicitPrice.toFixed(2)), priceMode: 'flat' };
+        }
+        return {
+          storeId: storeId || 'walmart-denison',
+          price: 2.00,
+          priceMode: ['lb', 'kg', 'ea', 'pkg', 'can', 'bag', 'bunch'].includes(unit) ? 'unit' : 'flat'
+        };
+      }
+
+      function capFirst(s) {
+        const t = String(s || '').trim().replace(/^[,;:\-–—.\s]+|[,;:\-–—.\s]+$/g, '');
+        return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+      }
+
+      /* Extract store mentions, recipe cost vs package cost, and recipe quantity from natural price-out notes! */
+      function extractPriceOutFields(rawLine) {
+        let s = rawLine;
+        let detectedStore = null;
+        let detectedCost = null;
+        let packNote = '';
+        let recipeQty = null;
+        let recipeUnit = null;
+        let noteTags = [];
+
+        // 1. Detect store mentions like "(sams)", "for sams", "(walmart)", "(aldi)", "(brookshires)"
+        const storePatterns = [
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*sam'?s(?:\s+club)?\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\bsam'?s(?:\s+club)?\b/gi, 'sams-sherman'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*walmart\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\bwalmart\b/gi, 'walmart-denison'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*brookshire'?s\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\bbrookshire'?s\b/gi, 'brookshires'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*aldi\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\baldi\b/gi, 'aldi-sherman'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*kroger\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\bkroger\b/gi, 'kroger-sherman'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*albertsons\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\balbertsons\b/gi, 'albertsons-denison'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*target\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\btarget\b/gi, 'target-sherman'],
+          [/(?:^|\s)(?:(?:for|from|at)\s+)?\(\s*la\s+michoacana\s*\)|(?:^|\s)(?:(?:for|from|at)\s+)?\bla\s+michoacana\b/gi, 'la-michoacana']
+        ];
+        for (const [re, sid] of storePatterns) {
+          if (re.test(s)) {
+            if (!detectedStore) detectedStore = sid;
+            s = s.replace(re, ' ');
+          }
+        }
+
+        // 2. Capture & strip helpful parenthetical notes like "(2 sticks)", "(whole bag)", "(from rotisserie)", "(from 10 lb bag)"
+        s = s.replace(/\(([^)]+)\)/g, (full, inner) => {
+          const clean = inner.trim();
+          // Preserve "(or ...)" for alternative detector!
+          if (/^(?:or|o|u|alternatively|substitute)\s+/i.test(clean)) return full;
+          if (/^\s*\$\s*\d+(?:\.\d{1,2})?\s*$/.test(clean)) {
+            detectedCost = parseFloat(clean.replace('$', '').trim());
+            return ' ';
+          }
+          if (/from\s+rotisserie|homemade|leftover/i.test(clean)) {
+            if (detectedCost === null) detectedCost = 0;
+            noteTags.push(clean);
+            return ' ';
+          }
+          if (/\d+\s*(?:oz|lbs?|g|kg|sticks?|bag)/i.test(clean) || /whole\s+bag/i.test(clean)) {
+            noteTags.push(clean);
+            return ' ';
+          }
+          return full;
+        });
+
+        // 3. Explicit "X cents" or ".XX cents" (highest precision for recipe cost!)
+        // Handles both ".62 cents" -> $0.62 AND "93 cents" -> $0.93 AND "38 cents" -> $0.38
+        const centsRe = /(?:^|\s)\$?(\.\d{1,2}|\d{1,2}(?:\.\d+)?)\s*cents?(?:\s+for\s+recipe)?\b/gi;
+        const centsMatches = Array.from(s.matchAll(centsRe));
+        if (centsMatches.length) {
+          const last = centsMatches[centsMatches.length - 1];
+          const rawC = last[1];
+          detectedCost = rawC.startsWith('.') ? parseFloat('0' + rawC) : parseFloat(rawC) / 100;
+          s = s.replace(centsRe, ' ');
+        }
+
+        // 4. Explicit "X dollar(s)" (e.g. "let's just put that as 1 dollar.")
+        const dollarWordRe = /(?:let'?s\s+just\s+put\s+(?:that\s+)?as\s+)?\$?(\d+(?:\.\d{1,2})?)\s*dollars?\.?/gi;
+        const dwm = s.match(dollarWordRe);
+        if (dwm) {
+          const numM = dwm[0].match(/(\d+(?:\.\d{1,2})?)/);
+          if (numM && detectedCost === null) detectedCost = parseFloat(numM[1]);
+          s = s.replace(dollarWordRe, ' ');
+        }
+
+        // 5. Explicit recipe quantity clauses FIRST: ".5 oz .25 for recipe", "recipe 8 oz", "1 oz for recipe"
+        const recQty3 = s.match(/(?:^|\s)(\.\d+|\d+\.\d+)\s+(oz|lbs?|g|cups?|tbsp|tsp)\s+(\.\d+|\d*\.?\d+)\s+for\s+recipe\b/i);
+        if (recQty3) {
+          packNote = `${parseFloat(recQty3[1])} ${recQty3[2]} pack`;
+          recipeQty = parseFloat(recQty3[3]);
+          recipeUnit = UNIT_MAP[recQty3[2].toLowerCase()] || 'oz';
+          s = s.replace(recQty3[0], ' ');
+        }
+        const recQty1 = s.match(/\brecipe\s+(\d*\.?\d+)\s*(lbs?|oz|g|kg|cups?|tbsp|tsp)\b/i);
+        if (recQty1) {
+          recipeQty = parseFloat(recQty1[1]);
+          recipeUnit = UNIT_MAP[recQty1[2].toLowerCase()] || 'oz';
+          s = s.replace(recQty1[0], ' ');
+        }
+        const recQty2 = s.match(/\b(\d*\.?\d+)\s*(lbs?|oz|g|kg|cups?|tbsp|tsp)\s+for\s+recipe\b/i);
+        if (recQty2) {
+          recipeQty = parseFloat(recQty2[1]);
+          recipeUnit = UNIT_MAP[recQty2[2].toLowerCase()] || 'oz';
+          s = s.replace(recQty2[0], ' ');
+        }
+
+        // 6. Explicit "X.XX for recipe" price (e.g. "1.00 for recipe", "1.74 for recipe")
+        const forRecipePriceRe = /\$?(\d*\.\d{2})\s+for\s+recipe\b/gi;
+        const frp = Array.from(s.matchAll(forRecipePriceRe));
+        if (frp.length) {
+          if (detectedCost === null) detectedCost = parseFloat(frp[frp.length - 1][1]);
+          s = s.replace(forRecipePriceRe, ' ');
+        }
+
+        // 7. Strip bag/package price context phrases so they don't pollute ingredient name!
+        s = s.replace(/\bfrom\s+(?:a\s+)?\d+(?:\.\d+)?\s*(?:lbs?|oz|kg|g)\s*bag(?:\s+\$?\d*\.\d{2})?/gi, (m) => {
+          noteTags.push(m.trim());
+          return ' ';
+        });
+        s = s.replace(/\$?\d*\.\d{2}\s+(?:total|per\s+bag|for\s+whole|for\s+(?:a\s+)?\d+(?:\.\d+)?\s*(?:lbs?|oz|kg|g)(?:\s+bag)?)/gi, (m) => {
+          noteTags.push(m.trim());
+          return ' ';
+        });
+        s = s.replace(/\b\d*\.\d{2}\s+\d+(?:\.\d+)?\s*(?:lbs?|oz|kg)\b/gi, ' ');
+
+        // 8. Remaining standalone decimal prices like "5.00", ".95", "1.22", "2.75", "1.49"
+        // Ignore decimals immediately followed by a unit (like "1.25 lbs" or "1.5 onions" or ".5 oz")
+        const standalonePrices = [];
+        s = s.replace(/(?:^|\s)(\$?(?:\d+\.\d{2}|\.\d{2}))(?=\s|$|[.,)])(?!\s*(?:lb|lbs|oz|g|kg|cup|cups|tbsp|tsp|onion|onions|carrot|carrots|pepper|peppers|clove|cloves|stick|sticks|can|cans|bag|bags)\b)/gi, (match, pStr) => {
+          const val = parseFloat(pStr.replace('$', ''));
+          if (!isNaN(val) && val >= 0 && val < 200) {
+            standalonePrices.push(val);
+            return ' ';
+          }
+          return match;
+        });
+
+        if (detectedCost === null && standalonePrices.length > 0) {
+          // If multiple standalone prices remained (e.g. "9.74 ... 1.22"), the LAST one is the recipe cost!
+          detectedCost = standalonePrices[standalonePrices.length - 1];
+        }
+
+        // 9. Strip unit-conversion "or 12 oz" / "or 1 cup" / "140g or 1 cup" / "or until comes together"
+        s = s.replace(/\bor\s+until\s+[^,.]+/gi, ' ');
+        s = s.replace(/\bor\s+(?:as\s+needed|to\s+taste|more)\b[^,.]*/gi, ' ');
+        s = s.replace(/\b(\d+(?:\.\d+)?\s*(?:g|gr|oz|lb|lbs|ml|cup|cups|tbsp|tsp))\s+or\s+(\d+(?:\.\d+)?\s*(?:g|gr|oz|lb|lbs|ml|cup|cups|tbsp|tsp))\b/gi, (_, a, b) => {
+          noteTags.push(`${a} / ${b}`);
+          return ' ';
+        });
+        s = s.replace(/\bor\s+(\d+(?:\.\d+)?\s*(?:oz|g|gr|lb|lbs|ml|cup|cups|tbsp|tsp))\b/gi, (_, u) => {
+          noteTags.push(u.trim());
+          return ' ';
+        });
+
+        // 10. Clean leftover conversational filler ("Use quick ", "for recipe", standalone "for", trailing punctuation)
+        s = s.replace(/^(?:use\s+quick\s+|use\s+|add\s+)/i, '');
+        s = s.replace(/\b(?:for\s+recipe|per\s+bag|for\s+whole|total)\b/gi, ' ');
+        s = s.replace(/\s+\b(?:for|from|at)\s*$/i, '');
+        s = s.replace(/\(\s*\)/g, ' ');
+        s = s.replace(/\s+/g, ' ').trim();
+
+        // 11. If line has NO leading quantity, check for mid/trailing quantity+unit (e.g., "Chicken stalk 2 cups", "Frozen Peas 12 oz")
+        if (recipeQty === null && !/^\d/.test(s)) {
+          const midQ = s.match(/(?:^|\s)(\d+(?:\.\d+)?|\.\d+|\d+\/\d+)\s*(lbs?|oz|g|kg|cups?|tbsp|tsp|cans?|bags?|pkg|sticks?)\b/i);
+          if (midQ) {
+            recipeQty = parseNum(midQ[1]);
+            recipeUnit = UNIT_MAP[midQ[2].toLowerCase()] || 'ea';
+            s = s.replace(midQ[0], ' ').replace(/\s+/g, ' ').trim();
+          }
+        }
+
+        // Normalize common typo "chicken stalk" -> "chicken stock"
+        s = s.replace(/\bchicken\s+stalk\b/gi, 'chicken stock');
+
+        if (packNote) noteTags.unshift(packNote);
+        const weightNote = [...new Set(noteTags)].slice(0, 2).join(' · ');
+
+        return { cleanedLine: s, detectedStore, detectedCost, recipeQty, recipeUnit, weightNote };
+      }
+
+      /* Multi-ingredient & Alternative detector */
+      const PROTECTED_COMPOUND_RE = /\b(half[\s-]+and[\s-]+half|sweet\s+and\s+sour|mac(?:aroni)?\s+and\s+cheese|bread\s+and\s+butter|oil\s+and\s+vinegar|pork\s+and\s+beans|zest\s+and\s+juice|surf\s+and\s+turf|cookies\s+and\s+cream)\b/i;
+
+      const PREP_ONLY_RE = /^(?:finely|freshly|roughly|thinly|coarsely|lightly|well|plus|more|to\s+taste|al\s+gusto|optional|opcional|divided|separated|peeled|seeded|deveined|diced|chopped|minced|sliced|rinsed|washed|drained|cracked|grated|shredded|melted|softened|beaten|whisked|warmed|cooled|toasted|roasted|boiled|cooked|uncooked|raw|boneless|skinless|trimmed|halved|quartered|cubed|crushed|smashed|mashed|ground|whole|fresh|dried|ripe|large|medium|small|desvenados?|sin\s+semillas?|lavad[oa]s?|pelad[oa]s?|picad[oa]s?|cortad[oa]s?|asad[oa]s?|hervid[oa]s?|tostad[oa]s?|molido|rallado|sin\s+hueso|para\s+servir|for\s+serving|for\s+garnish|if\s+using|as\s+needed|until\s+comes\s+together|or\s+more|and|y|e|o|or|plus|,|\s)+$/i;
+
+      const LEADING_SHARED_NOUNS = /^(chiles?|quesos?|aceites?|cebollas?|tomates?|jitomates?|papas?|carnes?|pechugas?|muslos?|frijoles?|tortillas?|harinas?|salsas?|caldos?|pimientas?|az[uú]car|leches?|cremas?|vinos?|pimientos?)\b/i;
+      const TRAILING_SHARED_NOUNS = /\b(steak|chicken|beef|pork|meat|beans?|onions?|tomatoes?|peppers?|bell\s+peppers?|chiles?|chilis?|oil|butter|cream|cheese|milk|broth|stock|flour|sugar|salt|pepper|vinegar|wine|rice|pasta|noodles?|tortillas?|bread|rolls?|buns?|sauce|salsa|potatoes?|herbs?|leaves?|seeds?|nuts?)$/i;
+
+      function expandSharedNouns(parts) {
+        if (parts.length < 2) return parts;
+        const out = [...parts];
+        const firstLead = out[0].match(LEADING_SHARED_NOUNS);
+        if (firstLead) {
+          const leadWord = firstLead[1];
+          const firstRest = out[0].slice(firstLead[0].length).trim();
+          if (firstRest) {
+            for (let i = 1; i < out.length; i++) {
+              if (out[i].split(/\s+/).length <= 2 && !LEADING_SHARED_NOUNS.test(out[i]) && !/^\d/.test(out[i])) {
+                out[i] = `${leadWord} ${out[i]}`.replace(/\s+/g, ' ').trim();
+              }
+            }
+          }
+        }
+        const lastPart = out[out.length - 1];
+        const trailM = lastPart.match(TRAILING_SHARED_NOUNS);
+        if (trailM && lastPart.split(/\s+/).length >= 2) {
+          const trailNoun = trailM[0];
+          for (let i = 0; i < out.length - 1; i++) {
+            if (out[i].split(/\s+/).length <= 2 && !TRAILING_SHARED_NOUNS.test(out[i]) && !FOOD_RE.test(out[i])) {
+              out[i] = `${out[i]} ${trailNoun}`.trim();
+            }
+          }
+        }
+        return out;
+      }
+
+      function detectMultiIngredients(rawRest) {
+        let text = String(rawRest || '').trim();
+        const extraAlts = [];
+
+        const parenAltRe = /\(\s*(?:or|o|u|alternatively|substitute)\s+([^)]{2,60})\)/gi;
+        text = text.replace(parenAltRe, (_, altText) => {
+          altText.split(/\s*(?:,|\/|\bor\b|\bo\b)\s*/i).forEach(a => {
+            const c = capFirst(a);
+            if (c && !PREP_ONLY_RE.test(c) && !/^\d+(?:\.\d+)?\s*(?:oz|lb|lbs|g|kg|cup|cups|tbsp|tsp)$/i.test(c)) {
+              extraAlts.push(c);
+            }
+          });
+          return ' ';
+        }).replace(/\s+/g, ' ').trim();
+
+        let core = text;
+        let trailingNote = '';
+        const commaIdx = text.indexOf(',');
+        if (commaIdx > 0) {
+          const afterComma = text.slice(commaIdx + 1).trim();
+          if (PREP_ONLY_RE.test(afterComma)) {
+            core = text.slice(0, commaIdx).trim();
+            trailingNote = afterComma;
+          }
+        }
+
+        let options = [];
+
+        if (/\s+(?:or|o|u)\s+|\s+\/\s+|[a-zA-Záéíóúñ]\/[a-zA-Záéíóúñ]/i.test(core)) {
+          const rawParts = core
+            .split(/\s*(?:\s+(?:or|o|u)\s+|\s*\/\s*|,\s*(?:or|o|u)\s+)\s*/i)
+            .flatMap(seg => {
+              if (seg.includes(',')) {
+                const sub = seg.split(',').map(s => s.trim()).filter(Boolean);
+                if (sub.length >= 2 && sub.every(s => !PREP_ONLY_RE.test(s) && s.split(/\s+/).length <= 3)) return sub;
+              }
+              return [seg];
+            })
+            .map(s => s.trim())
+            .filter(s => s && !PREP_ONLY_RE.test(s) && !/^\d+(?:\.\d+)?\s*(?:oz|lb|lbs|g|kg|cup|cups|tbsp|tsp)$/i.test(s));
+
+          if (rawParts.length >= 2) options = expandSharedNouns(rawParts);
+        }
+
+        if (options.length < 2 && !PROTECTED_COMPOUND_RE.test(core) && /(?:\s+(?:and|y|e)\s+|\s*[&+]\s*)/i.test(core)) {
+          const rawParts = core
+            .split(/\s*(?:&|\+|,\s*(?:and|y|e)\s+|\s+(?:and|y|e)\s+)\s*/i)
+            .flatMap(seg => {
+              if (seg.includes(',')) {
+                const sub = seg.split(',').map(s => s.trim()).filter(Boolean);
+                if (sub.length >= 2 && sub.every(s => !PREP_ONLY_RE.test(s) && s.split(/\s+/).length <= 4)) return sub;
+              }
+              return [seg];
+            })
+            .map(s => s.trim())
+            .filter(s => s && !PREP_ONLY_RE.test(s));
+
+          if (rawParts.length >= 2) {
+            const expanded = expandSharedNouns(rawParts);
+            const validCount = expanded.filter(p => FOOD_RE.test(p) || /^\d/.test(p) || UNIT_RE.test(p)).length;
+            if (validCount >= 2) options = expanded;
+          }
+        }
+
+        if (options.length < 2) {
+          options = [core + (trailingNote ? ', ' + trailingNote : '')];
+        }
+
+        const allClean = [];
+        const seen = new Set();
+        for (const o of [...options, ...extraAlts]) {
+          const c = capFirst(o);
+          const k = c.toLowerCase();
+          if (c && !seen.has(k)) { seen.add(k); allClean.push(c); }
+        }
+        return { primary: allClean[0] || capFirst(rawRest), alternatives: allClean.slice(1) };
+      }
+
+      function parseIngredient(rawLine) {
+        let line = normalizeMarkdownLine(rawLine);
+        if (!line) return null;
+
+        let isOptional = false;
+        if (/^optional\s*:\s*/i.test(line)) {
+          isOptional = true;
+          line = line.replace(/^optional\s*:\s*/i, '').trim();
+        }
+
+        for (const [uf, asc] of Object.entries(FRACTIONS)) {
+          line = line.replace(new RegExp(uf, 'g'), ' ' + asc + ' ');
+        }
+        line = line.replace(/\s+/g, ' ').trim();
+
+        // Extract natural price-out notes (cents, dollars, "for recipe", store names, bag weights, mid-line qty)
+        const po = extractPriceOutFields(line);
+        line = po.cleanedLine;
+        let weightNote = po.weightNote;
+
+        // Extract remaining parenthetical weight notes like "(16 oz)"
+        const wtMatch = line.match(/\(\s*(?:about\s+)?(\d+(?:[.,]\d+)?\s*(?:oz|lbs?|g|grs?|kg|ml|lt?s?)[^)]*)\)/i);
+        if (wtMatch) {
+          const w = wtMatch[1].replace(/\s*total$/i, '').trim();
+          weightNote = weightNote ? `${w} · ${weightNote}` : w;
+          line = line.replace(wtMatch[0], '').replace(/\s+/g, ' ').trim();
+        }
+
+        // Separate glued number+unit like "100g", "140g", "16oz"
+        line = line.replace(/^(\d+(?:[.,]\d+)?)(lb|lbs|oz|kg|g|gr|ml|l|tbsp|tsp|cup|cups)\b/i, '$1 $2');
+
+        let qty = po.recipeQty !== null ? po.recipeQty : 1;
+        let unit = po.recipeUnit || 'ea';
+        let rest = line;
+
+        const qm = line.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?(?:\s*(?:[-–]|to|a)\s*\d+(?:[.,]\d+)?)?)\s+(.*)$/i);
+        if (qm) {
+          const parsedQty = parseNum(qm[1]);
+          if (parsedQty !== null && parsedQty > 0) {
+            if (po.recipeQty === null) qty = Number(parsedQty.toFixed(2));
+            rest = qm[2].trim();
+          }
+        } else {
+          const ofM = line.match(/^(zest\s+and\s+juice|juice|zest)\s+of\s+(\d+(?:[.,]\d+)?|\d+\/\d+)\s+(.+)$/i);
+          if (ofM) {
+            const parsedQty = parseNum(ofM[2]);
+            if (parsedQty !== null && parsedQty > 0) {
+              qty = Number(parsedQty.toFixed(2));
+              rest = `${ofM[3].trim()} (${ofM[1].toLowerCase()})`;
+            }
+          }
+        }
+
+        // Strip leading "whole " (e.g. "1 whole rotisserie chicken" -> "Rotisserie chicken")
+        rest = rest.replace(/^whole\s+/i, '');
+
+        const wm = rest.match(/^([a-zA-ZáéíóúñÁÉÍÓÚÑ]+)\.?\s+(.*)$/);
+        if (wm) {
+          const cand = wm[1].toLowerCase();
+          if (UNIT_MAP[cand]) {
+            if (!po.recipeUnit) unit = UNIT_MAP[cand];
+            if (['clove', 'cloves', 'diente', 'dientes', 'head', 'heads', 'bulb'].includes(cand)) {
+              rest = wm[1] + ' ' + wm[2];
+            } else {
+              rest = wm[2].trim();
+            }
+          }
+        }
+
+        rest = rest.replace(/^(?:of\s+|de\s+|del\s+)/i, '').replace(/\s+,/g, ',').replace(/[,.\s]+$/, '').trim();
+        if (!rest) rest = line;
+
+        const multi = detectMultiIngredients(rest);
+        let name = multi.primary;
+        if (isOptional && !/optional/i.test(name)) name += ' (optional)';
+
+        const hasExplicitCost = po.detectedCost !== null;
+        const meta = guessMeta(name, unit, po.detectedCost, po.detectedStore);
+        const remembered = !hasExplicitCost ? getSavedPrice(name, meta.storeId) : null;
+        const finalPrice = remembered ? remembered.price : meta.price;
+        const finalMode = remembered ? remembered.priceMode : meta.priceMode;
+
+        return {
+          id: uid(),
+          name,
+          alternatives: multi.alternatives,
+          baseQty: qty,
+          qty,
+          unit,
+          weightNote,
+          storeId: meta.storeId,
+          basePrice: finalPrice,
+          price: finalPrice,
+          priceMode: finalMode,
+          priceSource: hasExplicitCost ? 'From your list' : (remembered ? 'Your saved price' : ''),
+          priceSourceUrl: '',
+          priceStatus: hasExplicitCost ? 'live' : (remembered ? 'saved' : 'est'),
+          manualPrice: hasExplicitCost || !!remembered,
+          checked: false
+        };
+      }
+
+      /* =========================================================
+         4. UNIVERSAL RECIPE EXTRACTOR (HEADER + STRICT FILTER)
+         ========================================================= */
+      const HEADING_START_RE = /^(?:#+\s*)?(?:recipe\s+)?(?:ingredients|ingredient\s+list|what\s+you(?:'ll)?\s+need|you(?:'ll)?\s+need|shopping\s+list|ingredientes|lista\s+de\s+ingredientes)\b(?:\s*[:(\-–—|]|$|\s+(?:1x|2x|3x|us|metric|customary|for\s+the|para\s+))/i;
+      const HEADING_STOP_RE = /^(?:#+\s*)?(?:instructions|directions|method|steps|preparation|how\s+to\s+make|procedure|cook\s+mode|notes|tips|nutrition|equipment|tools|utensils|timestamps|chapters|music|sponsors?|affiliate|subscribe|follow\s+(?:me|us)|social|comments|related|preparaci[oó]n|modo\s+de\s+preparaci[oó]n|elaboraci[oó]n|instrucciones|procedimiento|paso\s+\d+|step\s+\d+|utensilios|herramientas|materiales|notas|consejos|redes\s+sociales)\b/i;
+      const SUBHEADING_RE = /^(?:#+\s*)?(?:for\s+(?:the\s+)?[\w\s&-]{2,40}|to\s+(?:serve|garnish|top|finish)[\w\s&-]{0,25}|optional\s+toppings?|toppings?|garnish(?:es)?|serving\s+suggestions?|para\s+(?:el|la|los|las)?\s*[\wáéíóúñ\s&-]{2,40}|guarnici[oó]n|acompañamiento|decoraci[oó]n|marinade|sauce|dressing|filling|dough|crust|batter|seasoning|adobo|relleno|salsa|caldo|mole|masa)\s*:?$/i;
+      const INSTRUCTION_START_RE = /^(?:heat|preheat|cook|boil|simmer|fry|saut[eé]|bake|roast|grill|mix|stir|whisk|blend|chop|dice|slice|mince|peel|wash|rinse|drain|add|pour|place|put|remove|let|serve|garnish|season|combine|transfer|cover|bring|reduce|turn|set|cut|soak|toast|grind|lava|lavar|pica|picar|corta|cortar|hierve|hervir|cuece|cocer|cocina|cocinar|fr[ií]e|fre[ií]r|calienta|calentar|agrega|agregar|añade|añadir|mezcla|mezclar|lic[uú]a|licuar|muele|moler|asa|asar|tuesta|tostar|sirve|servir|coloca|colocar|retira|retirar|deja|dejar|reserva|reservar|sofr[ií]e|sofre[ií]r|sazona|sazonar|desvena|desvenar|remoja|remojar|pon|poner|echa|echar|precalienta|hornea|hornear|enfr[ií]a|tapa|tapar|mueve|mover|paso\s+\d+|step\s+\d+)\b/i;
+      const EQUIPMENT_RE = /\b(skillet|saucepan|dutch\s+oven|frying\s+pan|baking\s+sheet|baking\s+dish|cutting\s+board|blender|food\s+processor|knife|knives|parchment\s+paper|aluminum\s+foil|plastic\s+wrap|thermometer|spatula|whisk|tongs|strainer|colander|mixing\s+bowl|olla|cacerola|sart[eé]n|comal|licuadora|procesador|cuchillo|tabla\s+de\s+picar|colador|horno|microondas|molcajete|papel\s+aluminio|papel\s+encerado|palillos|utensilios|herramientas|recipiente)\b/i;
+
+      function decodeHtml(str) {
+        const ta = document.createElement('textarea');
+        ta.innerHTML = str;
+        return ta.value.replace(/\s+/g, ' ').trim();
+      }
+
+      function getYouTubeId(rawUrl) {
+        try {
+          const u = new URL(rawUrl);
+          const h = u.hostname.replace(/^www\./i, '').toLowerCase();
+          if (h === 'youtu.be') return u.pathname.replace(/^\//, '').split('/')[0] || null;
+          if (h === 'youtube.com' || h === 'm.youtube.com') {
+            if (u.searchParams.get('v')) return u.searchParams.get('v');
+            const m = u.pathname.match(/^\/(?:shorts|embed|live|v)\/([a-zA-Z0-9_-]{6,})/);
+            if (m) return m[1];
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      const isPureLinkNav = (raw) => /^\s*(?:[-*+•]\s*)?\[[^\]]+\]\([^)]+\)\s*$/.test(raw.trim());
+
+      function hasExplicitPriceToken(clean) {
+        return /(?:\$\d|\b\d*\.\d{2}\b|\b\d+\s*cents?\b|\b\d+\s*dollars?\b)/i.test(clean);
+      }
+
+      function isJunkAfterClean(clean) {
+        if (!clean || clean.length < 2 || clean.length > 165) return true;
+        if (/https?:\/\/|www\.|bit\.ly|amzn\.to|linktr\.ee/i.test(clean)) return true;
+        if (/^\d{1,2}:\d{2}(?::\d{2})?\b/.test(clean)) return true;
+        if (/^#[\w]+/.test(clean) || /@[\w.]+/.test(clean)) return true;
+        if (/\b(subscribe|suscr[ií]bete|like and share|dale like|comparte|s[ií]gueme|gracias por ver|promo code|discount code|affiliate|sponsor|copyright|privacy policy|newsletter|jump to recipe|print recipe|pin recipe|save recipe|cook mode|prevent your screen|nutrition facts|daily value|calories|calor[ií]as|carbohydrates|saturated fat|sodium|potassium|cholesterol|servings?:|porciones|rinde\s+\d|rendimiento|dificultad|prep\s*time|cook\s*time|total\s*time|tiempo\s+de|ver\s+m[aá]s|leer\s+m[aá]s|imprimir|comentarios|valoraci[oó]n|receta\s+(?:de|por)|recipe\s+by|author:|chef\s+|canal\s*:)\b/i.test(clean)) return true;
+        if (clean.length > 110 && /[.!?]\s+[A-ZÁÉÍÓÚÑ]/.test(clean)) return true;
+        return false;
+      }
+
+      function isNonIngredient(clean, recipeTitle = '') {
+        if (!clean) return true;
+        if (isJunkAfterClean(clean)) return true;
+        if (HEADING_START_RE.test(clean) || HEADING_STOP_RE.test(clean)) return true;
+        if (SUBHEADING_RE.test(clean)) return true;
+        if (clean.endsWith(':') && clean.length < 60) return true;
+        if (/\bprice\s*out\b$/i.test(clean)) return true;
+
+        if (recipeTitle) {
+          const normLine = clean.toLowerCase().replace(/[^a-z0-9áéíóúñ\s]/gi, '').trim();
+          const normTitle = recipeTitle.toLowerCase().replace(/[^a-z0-9áéíóúñ\s]/gi, '').trim();
+          if (normLine && normTitle && (normLine === normTitle || (normLine.length > 8 && normTitle.includes(normLine)))) return true;
+        }
+
+        const hasQty = /^(?:\d+(?:[.,/]\d+)?|\d+\s+\d+\/\d+|[¼½¾⅓⅔⅛⅜⅝⅞])(?:\s+|(?=[a-zA-Z]))/i.test(clean);
+        const hasMidQty = /\b(?:\d+(?:[.,/]\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞])\s+[a-zA-Záéíóúñ]/i.test(clean);
+        const hasUnit = UNIT_RE.test(clean);
+        const hasFood = FOOD_RE.test(clean);
+        const hasPrice = hasExplicitPriceToken(clean);
+
+        if (!hasQty && !hasUnit && !hasPrice && clean.length >= 4 && clean === clean.toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(clean) && !hasFood) return true;
+        if (!hasQty && !hasUnit && !hasPrice && clean.length >= 6 && clean === clean.toUpperCase() && /\b(RECETA|MOLE|TACOS|SALSA|POLLO|CALDO|BIRRIA|ENCHILADAS|TAMALES|PASTA|SOUP|STEW|RECIPE|CHICKEN|BEEF)\b/.test(clean) && clean.split(/\s+/).length >= 2) return true;
+
+        // Allow budgeted supply items with explicit price (e.g. "Pan 2.75"), reject unpriced kitchen tools (e.g. "Licuadora", "Olla grande")
+        if (EQUIPMENT_RE.test(clean) && !hasFood && !hasPrice) return true;
+
+        if (!hasQty && !hasPrice && INSTRUCTION_START_RE.test(clean)) return true;
+        if (!hasQty && !hasPrice && /\b(\d+\s*(?:min|mins|minutes|minutos|hora|horas|hours|°f|°c|grados)|fuego\s+(?:alto|medio|bajo)|medium\s+heat|high\s+heat|low\s+heat)\b/i.test(clean)) return true;
+
+        if (/^[\d\s.,/%\-–—:]+$/.test(clean)) return true;
+        if (!hasQty && !hasUnit && !hasFood && !hasPrice) return true;
+        if (!hasQty && !hasMidQty && !hasUnit && !hasPrice && clean.split(/\s+/).length > 6) return true;
+
+        return false;
+      }
+
+      function detectRecipeHeaderFromText(text) {
+        if (!text) return '';
+        const lines = String(text).split(/\r?\n/);
+
+        for (const raw of lines.slice(0, 12)) {
+          const tm = raw.match(/^(?:Title:|#\s+)(.+)$/i);
+          if (tm) {
+            const cleaned = tm[1].replace(/\s*[-|–].*$/, '').replace(/^(?:receta\s+de\s+|recipe\s*:\s*)/i, '').replace(/\s+price\s*out$/i, '').trim();
+            if (cleaned.length >= 3 && cleaned.length <= 75) return capFirst(cleaned);
+          }
+        }
+
+        const ingIdx = lines.findIndex(l => HEADING_START_RE.test(normalizeMarkdownLine(l)));
+        if (ingIdx > 0) {
+          for (let i = ingIdx - 1; i >= Math.max(0, ingIdx - 6); i--) {
+            const cand = normalizeMarkdownLine(lines[i]);
+            if (!cand || cand.length < 3 || cand.length > 75) continue;
+            if (isJunkAfterClean(cand) || SUBHEADING_RE.test(cand) || HEADING_STOP_RE.test(cand)) continue;
+            if (/^\d/.test(cand) || UNIT_RE.test(cand) || hasExplicitPriceToken(cand)) continue;
+            return capFirst(cand.replace(/^(?:receta\s+(?:de\s+)?|recipe\s*:\s*)/i, '').replace(/\s+price\s*out$/i, '').replace(/:$/, '').trim());
+          }
+        }
+
+        const firstClean = normalizeMarkdownLine(lines.find(l => l.trim()) || '');
+        if (firstClean && firstClean.length >= 3 && firstClean.length <= 65 && !/^\d/.test(firstClean) && !UNIT_RE.test(firstClean) && !hasExplicitPriceToken(firstClean) && !isJunkAfterClean(firstClean)) {
+          if (lines.length >= 2 && lines.slice(1, 6).some(l => /^\s*[-*+•▢]?\s*\d/.test(l) || hasExplicitPriceToken(l) || HEADING_START_RE.test(normalizeMarkdownLine(l)))) {
+            return capFirst(firstClean.replace(/^(?:receta\s+(?:de\s+)?|recipe\s*:\s*)/i, '').replace(/\s+price\s*out$/i, '').replace(/:$/, '').trim());
+          }
+        }
+        return '';
+      }
+
+      function looksLikeIngredient(raw, recipeTitle = '') {
+        if (isPureLinkNav(raw)) return false;
+        const clean = normalizeMarkdownLine(raw);
+        if (isNonIngredient(clean, recipeTitle)) return false;
+
+        const startsQty = /^(?:\d+(?:[.,/]\d+)?|\d+\s+\d+\/\d+|[¼½¾⅓⅔⅛⅜⅝⅞]|a\s+(?:pinch|dash|handful|couple|bunch))(?:\s+|(?=[a-zA-Z]))/i.test(clean);
+        const hasMidQty = /\b(?:\d+(?:[.,/]\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞])\s+[a-zA-Záéíóúñ]/i.test(clean);
+        const startsPrepQty = /^(?:(?:fresh(?:ly)?\s+)?(?:zest\s+and\s+juice|juice|zest|pinch|dash|splash|squeeze|handful|sprinkle)\s+of\b)/i.test(clean);
+        const hasUnit = UNIT_RE.test(clean);
+        const hasFood = FOOD_RE.test(clean);
+        const hasPrice = hasExplicitPriceToken(clean);
+        const hasBullet = /^\s*[-*+•▪▸▢☐□✓✔]/.test(raw);
+        const words = clean.split(/\s+/).length;
+
+        if (hasPrice && (hasFood || hasUnit || startsQty || words <= 5)) return true;
+        if (startsQty && (hasUnit || hasFood || words <= 9)) return true;
+        if (hasUnit && hasFood && words <= 15) return true;
+        if ((hasMidQty || startsPrepQty) && hasFood && words <= 10 && !/[.!?]$/.test(clean)) return true;
+        if (hasBullet && hasFood && words <= 8 && !/[.!?]$/.test(clean)) return true;
+        if (hasFood && words <= 4 && !/[.!?]$/.test(clean)) return true;
+        return false;
+      }
+
+      function dedupe(arr) {
+        const seen = new Set();
+        const out = [];
+        for (const x of arr) {
+          const k = x.toLowerCase().replace(/\s+/g, ' ').trim();
+          if (k && !seen.has(k)) { seen.add(k); out.push(x); }
+        }
+        return out.slice(0, 60);
+      }
+
+      function extractIngredientsFromText(text, recipeTitle = '') {
+        if (!text) return [];
+        const lines = String(text).split(/\r?\n/);
+        const titleHint = recipeTitle || detectRecipeHeaderFromText(text);
+
+        // PASS 1: WP Recipe Cards (checkbox lines)
+        const checkboxLines = [];
+        for (const raw of lines) {
+          if (/[▢☐□]/.test(raw) && !isPureLinkNav(raw)) {
+            const clean = normalizeMarkdownLine(raw);
+            if (!isNonIngredient(clean, titleHint) && !/\b(include playlist|screen dark|us customary|metric)\b/i.test(clean)) {
+              checkboxLines.push(clean);
+            }
+          }
+        }
+        if (checkboxLines.length >= 2) return dedupe(checkboxLines);
+
+        // PASS 2: Explicit "Ingredients" section(s)
+        const sections = [];
+        let current = [];
+        let inSection = false;
+        let blanks = 0;
+
+        for (const raw of lines) {
+          if (isPureLinkNav(raw)) continue;
+          const trimmed = raw.trim();
+          const clean = normalizeMarkdownLine(trimmed);
+
+          if (!clean) {
+            if (inSection) blanks++;
+            if (inSection && blanks >= 3 && current.length >= 2) {
+              sections.push(current); current = []; inSection = false;
+            }
+            continue;
+          }
+          blanks = 0;
+
+          if (clean.length <= 55 && HEADING_START_RE.test(clean)) {
+            if (current.length >= 2) sections.push(current);
+            current = []; inSection = true; continue;
+          }
+
+          const inlineM = clean.match(/^(?:ingredients|ingredientes)\s*:\s*(.{10,})$/i);
+          if (inlineM) {
+            const parts = inlineM[1].split(/[,;•|]/).map(s => s.trim()).filter(s => !isNonIngredient(s, titleHint));
+            if (parts.length >= 2) { sections.push(parts); continue; }
+          }
+
+          if (inSection) {
+            if (HEADING_STOP_RE.test(clean)) {
+              if (current.length >= 2) sections.push(current);
+              current = []; inSection = false; continue;
+            }
+            if (SUBHEADING_RE.test(clean)) continue;
+            if (!/^#{1,6}\s/.test(trimmed) && !isNonIngredient(clean, titleHint)) current.push(clean);
+          }
+        }
+        if (current.length >= 2) sections.push(current);
+
+        if (sections.length > 0) {
+          const best = sections
+            .map(sec => ({ sec, score: sec.reduce((acc, l) => acc + (looksLikeIngredient(l, titleHint) ? 2 : 0.3), 0) }))
+            .sort((a, b) => b.score - a.score)[0];
+          if (best && best.score >= 2) return dedupe(best.sec);
+        }
+
+        // PASS 3: Heuristic scan (handles free-form price-out notes seamlessly!)
+        const found = [];
+        for (const raw of lines) {
+          if (looksLikeIngredient(raw, titleHint)) found.push(normalizeMarkdownLine(raw));
+        }
+        return dedupe(found);
+      }
+
+      function findRecipeUrlInText(text) {
+        if (!text) return null;
+        const urlRe = /https?:\/\/[^\s<>"{}|\\^`[\])]+/gi;
+        const blocked = /(youtube\.com|youtu\.be|instagram\.com|facebook\.com|twitter\.com|x\.com|tiktok\.com|pinterest\.com|amazon\.com|amzn\.to|patreon\.com|spotify\.com|linktr\.ee|merch|discord\.gg)/i;
+        for (const line of String(text).split(/\r?\n/)) {
+          if (/\b(recipe|written|full|printable|ingredients|blog|receta)\b/i.test(line)) {
+            for (const u of (line.match(urlRe) || [])) {
+              const c = u.replace(/[.,;!?)]+$/, '');
+              if (!blocked.test(c)) return c;
+            }
+          }
+        }
+        for (const u of (String(text).match(urlRe) || [])) {
+          const c = u.replace(/[.,;!?)]+$/, '');
+          if (!blocked.test(c)) return c;
+        }
+        return null;
+      }
+
+      async function fetchText(url, ms = 11000) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const r = await fetch(url, { signal: ctrl.signal });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return await r.text();
+        } finally { clearTimeout(t); }
+      }
+
+      function extractJsonField(html, field) {
+        const m = html.match(new RegExp(`"${field}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)"`));
+        if (!m) return '';
+        try { return JSON.parse('"' + m[1] + '"'); } catch (_) { return m[1].replace(/\\n/g, '\n'); }
+      }
+
+      function parseHtmlRecipe(html, sourceUrl) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        let title = '', servings = 4, ingredients = [], via = 'Recipe schema';
+
+        const findNode = (n) => {
+          if (!n || typeof n !== 'object') return null;
+          if (Array.isArray(n)) { for (const x of n) { const f = findNode(x); if (f) return f; } return null; }
+          const t = n['@type'];
+          if ((t === 'Recipe' || (Array.isArray(t) && t.includes('Recipe'))) && Array.isArray(n.recipeIngredient) && n.recipeIngredient.length) return n;
+          return n['@graph'] ? findNode(n['@graph']) : null;
+        };
+
+        for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
+          try {
+            const r = findNode(JSON.parse(s.textContent.trim()));
+            if (r) {
+              title = decodeHtml(r.name || '');
+              ingredients = r.recipeIngredient.map(x => decodeHtml(String(x || ''))).filter(Boolean);
+              if (r.recipeYield) {
+                const y = Array.isArray(r.recipeYield) ? String(r.recipeYield[0]) : String(r.recipeYield);
+                const ym = y.match(/\d+/);
+                if (ym) servings = Math.max(1, parseInt(ym[0], 10));
+              }
+              break;
+            }
+          } catch (_) {}
+        }
+
+        if (ingredients.length === 0) {
+          const sels = ['.mm-recipes-structured-ingredients__list-item', '.mntl-structured-ingredients__list-item', '[itemprop="recipeIngredient"]', '.wprm-recipe-ingredient', '.tasty-recipes-ingredients li', '.mv-create-ingredients li', '.recipe-ingredients li', '.ingredients li', '[class*="ingredient"] li'];
+          for (const sel of sels) {
+            const list = doc.querySelectorAll(sel);
+            if (list.length >= 2) {
+              ingredients = Array.from(list).map(el => el.textContent.replace(/\s+/g, ' ').trim()).filter(t => t.length > 1 && t.length < 160);
+              if (ingredients.length >= 2) { via = 'Recipe card'; break; }
+            }
+          }
+        }
+
+        if (ingredients.length === 0 && doc.body) {
+          const clone = doc.body.cloneNode(true);
+          clone.querySelectorAll('script,style,noscript,nav,footer,header,aside,iframe,form').forEach(n => n.remove());
+          const extracted = extractIngredientsFromText(clone.innerText || clone.textContent || '');
+          if (extracted.length >= 2) { ingredients = extracted; via = 'Page scan'; }
+        }
+
+        if (!title) {
+          const h1 = doc.querySelector('h1');
+          title = (h1 ? h1.textContent : doc.title || '').replace(/\s+/g, ' ').trim();
+          if (title.length > 70) title = title.split('|')[0].split(' - ')[0].trim();
+        }
+
+        ingredients = ingredients.map(x => normalizeMarkdownLine(x)).filter(x => x && !isNonIngredient(x, title));
+        return { title: title || 'My Recipe', servings, ingredients, sourceUrl, via };
+      }
+
+      function getHtmlProxyUrls(targetUrl) {
+        const enc = encodeURIComponent(targetUrl);
+        const list = [`https://api.cors.lol/?url=${enc}`, `https://api.allorigins.win/raw?url=${enc}`, `https://api.codetabs.com/v1/proxy?quest=${enc}`];
+        if (location.protocol === 'http:' || location.protocol === 'https:') list.unshift(`https://proxy.corsfix.com/?${targetUrl}`);
+        return list;
+      }
+
+      async function firstSuccess(promises) {
+        return new Promise((resolve, reject) => {
+          let pending = promises.length;
+          if (!pending) return reject(new Error('No fetchers'));
+          let lastErr = null;
+          promises.forEach(p => {
+            Promise.resolve(p).then(resolve, err => {
+              lastErr = err;
+              if (--pending === 0) reject(lastErr || new Error('Could not read link'));
+            });
+          });
+        });
+      }
+
+      async function extractFromWebpage(url) {
+        const tasks = [(async () => {
+          const md = await fetchText(`https://r.jina.ai/${url}`, 13000);
+          if (!md || md.length < 150) throw new Error('Empty');
+          if (/Warning: Target URL returned error 404/i.test(md)) throw new Error('Page not found');
+          let title = '';
+          const tm = md.match(/^Title:\s*(.+)$/m) || md.match(/^#\s+(.+)$/m);
+          if (tm) title = tm[1].replace(/\s*[-|–].*$/, '').trim();
+          const detectedHeader = title || detectRecipeHeaderFromText(md);
+          const ingredients = extractIngredientsFromText(md, detectedHeader);
+          if (ingredients.length < 2) throw new Error('No ingredients');
+          return { title: detectedHeader || 'My Recipe', servings: 4, ingredients, sourceUrl: url, via: 'Web reader' };
+        })()];
+
+        for (const proxyUrl of getHtmlProxyUrls(url)) {
+          tasks.push((async () => {
+            const html = await fetchText(proxyUrl, 12000);
+            if (!html || html.length < 400) throw new Error('Empty');
+            const parsed = parseHtmlRecipe(html, url);
+            if (parsed.ingredients.length < 2) throw new Error('No ingredients');
+            return parsed;
+          })());
+        }
+        return await firstSuccess(tasks);
+      }
+
+      function extractYouTubeTitleFromHtml(html) {
+        const og = html.match(/<meta[^>]+(?:property|name)=["'](?:og:title|title)["'][^>]+content=["']([^"']+)["']/i) ||
+          html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:title|title)["']/i);
+        if (og && og[1]) {
+          const clean = decodeHtml(og[1]).replace(/\s*-\s*YouTube\s*$/i, '').trim();
+          if (clean && clean.toLowerCase() !== 'youtube') return clean;
+        }
+        const vd = html.match(/"videoDetails"\s*:\s*\{[\s\S]{0,600}?"title"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+        if (vd && vd[1]) { try { const c = JSON.parse('"' + vd[1] + '"').trim(); if (c) return c; } catch (_) {} }
+        const tTag = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+        if (tTag && tTag[1]) {
+          const clean = decodeHtml(tTag[1]).replace(/\s*-\s*YouTube\s*$/i, '').trim();
+          if (clean && clean.toLowerCase() !== 'youtube') return clean;
+        }
+        return '';
+      }
+
+      async function extractFromYouTube(url, videoId) {
+        const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+        let oembedTitle = '';
+        const titlePromise = fetchText(`https://noembed.com/embed?url=${encodeURIComponent(watchUrl)}`, 5000)
+          .then(t => { const j = JSON.parse(t); if (j && j.title) return j.title; throw new Error(); })
+          .catch(() => fetchText(`https://www.youtube.com/oembed?url=${encodeURIComponent(watchUrl)}&format=json`, 4000)
+            .then(t => { const j = JSON.parse(t); if (j && j.title) return j.title; throw new Error(); }))
+          .then(t => { oembedTitle = t; })
+          .catch(() => {});
+
+        const htmlTasks = getHtmlProxyUrls(watchUrl).map(proxyUrl => (async () => {
+          const html = await fetchText(proxyUrl, 12000);
+          const desc = extractJsonField(html, 'shortDescription') ||
+            (html.match(/"attributedDescription"\s*:\s*\{\s*"content"\s*:\s*"((?:[^"\\]|\\.)*)"/) ? (() => { try { return JSON.parse('"' + RegExp.$1 + '"'); } catch (_) { return ''; } })() : '');
+          if (!desc || desc.length < 10) throw new Error('No description');
+          return { desc, title: extractYouTubeTitleFromHtml(html) };
+        })());
+
+        let desc = '', ytTitle = '';
+        try { const got = await firstSuccess(htmlTasks); desc = got.desc; ytTitle = got.title; } catch (_) {}
+        await titlePromise;
+        const finalTitle = (ytTitle || oembedTitle || detectRecipeHeaderFromText(desc) || 'YouTube Recipe').replace(/\s*-\s*YouTube\s*$/i, '').trim();
+
+        const ingredients = extractIngredientsFromText(desc, finalTitle);
+        if (ingredients.length >= 2) return { title: finalTitle, servings: 4, ingredients, sourceUrl: watchUrl, via: 'YouTube' };
+
+        const linked = findRecipeUrlInText(desc);
+        if (linked) {
+          try {
+            const linkedRes = await extractFromWebpage(linked);
+            if (linkedRes && linkedRes.ingredients.length >= 2) {
+              return { title: finalTitle || linkedRes.title, servings: linkedRes.servings || 4, ingredients: linkedRes.ingredients, sourceUrl: watchUrl, via: 'YouTube link' };
+            }
+          } catch (_) {}
+        }
+        throw new Error('This YouTube video did not list written ingredients. Try the "Paste List" tab.');
+      }
+
+      async function extractFromUrl(rawUrl) {
+        let url = rawUrl.trim();
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        new URL(url);
+        const ytId = getYouTubeId(url);
+        return ytId ? await extractFromYouTube(url, ytId) : await extractFromWebpage(url);
+      }
+
+      /* =========================================================
+         4B. LIVE ONLINE STORE PRICE LOOKUP (WITH IN-FLIGHT DEDUPE)
+         ========================================================= */
+      const priceCache = new Map();
+      const inFlightPrices = new Map();
+      const ES_TO_EN_GROCERY = [
+        [/\bchiles?\s+pasillas?\b/gi, 'pasilla chiles'], [/\bchiles?\s+anchos?\b/gi, 'ancho chiles'],
+        [/\bchiles?\s+guajillos?\b/gi, 'guajillo chiles'], [/\bchiles?\s+mulatos?\b/gi, 'mulato chiles'],
+        [/\bpechugas?\s+de\s+pollo\b/gi, 'chicken breast'], [/\bpollo\b/gi, 'chicken'],
+        [/\bcarne\s+molida\b/gi, 'ground beef'], [/\barracher[ao]s?\b/gi, 'skirt steak'],
+        [/\bjitomates?|tomates?\s+rojos?\b/gi, 'roma tomatoes'], [/\bcebollas?\b/gi, 'onion'],
+        [/\bdientes?\s+de\s+ajo|ajos?\b/gi, 'fresh garlic'], [/\baguacates?\b/gi, 'avocados'],
+        [/\blimones?\b/gi, 'limes'], [/\bpapas?\b/gi, 'potatoes'], [/\bzanahorias?\b/gi, 'carrots'],
+        [/\bmantequilla\b/gi, 'butter'], [/\bcrema\b/gi, 'heavy cream'], [/\bqueso\b/gi, 'cheese'],
+        [/\bleche\b/gi, 'milk'], [/\bhuevos?\b/gi, 'eggs'], [/\bharina\b/gi, 'all purpose flour'],
+        [/\baz[uú]car\b/gi, 'sugar'], [/\bsal\b/gi, 'salt'], [/\bpimienta\b/gi, 'black pepper'],
+        [/\baceite\s+de\s+oliva\b/gi, 'olive oil'], [/\bcilantro\b/gi, 'fresh cilantro']
+      ];
+
+      function buildGroceryQuery(name) {
+        let q = String(name || '')
+          .replace(/\([^)]*\)/g, ' ')
+          .replace(/,.*$/, '')
+          .replace(/\b(finely|freshly|roughly|chopped|diced|minced|sliced|peeled|seeded|rinsed|separated|divided|boneless|skinless|ripe|large|medium|small|whole|optional|to\s+taste|picad[oa]s?|desvenados?|sin\s+semillas?)\b/gi, ' ')
+          .replace(/\s+/g, ' ').trim();
+        for (const [re, rep] of ES_TO_EN_GROCERY) q = q.replace(re, rep);
+        q = q.replace(/\b(de|del|la|el|los|las|con|para)\b/gi, ' ').replace(/\s+/g, ' ').trim();
+        return q.split(/\s+/).slice(0, 4).join(' ') || String(name || '').slice(0, 30);
+      }
+
+      const BAD_DERIVATIVES = ['oil', 'spray', 'chips', 'mayonnaise', 'mayo', 'candy', 'gum', 'dog', 'cat', 'supplement', 'capsule', 'vitamin', 'lotion', 'soap', 'candle', 'book', 'cookbook', 'seed', 'seeds', 'plant', 'shirt', 'toy'];
+
+      function parsePriceFromProductLine(titleText, queryWords, allowBulk) {
+        const lower = titleText.toLowerCase();
+        const allDollar = Array.from(titleText.matchAll(/\$([1-9]\d{0,2}\.\d{2}|0\.[1-9]\d)/g)).map(m => parseFloat(m[1]));
+        if (!allDollar.length) return null;
+
+        let unitPrice = null, unitType = null;
+        const perUnitM = titleText.match(/\$([0-9]+\.\d{2})\s*\/\s*(lb|ea|each|oz|ct|count|kg)\b/i);
+        if (perUnitM) {
+          unitPrice = parseFloat(perUnitM[1]);
+          unitType = perUnitM[2].toLowerCase().replace('each', 'ea').replace('count', 'ea').replace('ct', 'ea');
+        } else {
+          const centM = titleText.match(/(\d+(?:\.\d+)?)\s*¢\s*\/\s*(oz|fl\s*oz|lb|ea|ct)\b/i);
+          if (centM) {
+            unitPrice = Number((parseFloat(centM[1]) / 100).toFixed(2));
+            unitType = centM[2].toLowerCase().replace('fl oz', 'oz').replace('ct', 'ea');
+          }
+        }
+
+        const packPrice = allDollar.find(p => p !== unitPrice) || allDollar[0];
+        if (!packPrice || packPrice <= 0 || packPrice > 120) return null;
+
+        let score = 0, matchedWords = 0;
+        for (const w of queryWords) {
+          if (w.length < 2) continue;
+          const stem = w.replace(/e?s$/, '');
+          if (lower.includes(w) || (stem.length >= 3 && lower.includes(stem))) { score += 4; matchedWords++; }
+        }
+        if (matchedWords === 0) return null;
+
+        for (const bad of BAD_DERIVATIVES) {
+          if (lower.includes(bad) && !queryWords.some(w => w.includes(bad) || bad.includes(w))) score -= 6;
+        }
+        if (!allowBulk && /\b(variety\s+pack|bundle|\d+\s*pack\b|case\s+of|bulk\s+\d+\s*lb)\b/i.test(lower)) score -= 5;
+        if (packPrice <= 15) score += 1.5;
+        if (packPrice > 25 && !allowBulk) score -= 3;
+
+        const cleanTitle = titleText
+          .replace(/^\d+K?\+?\s+bought\s+since\s+yesterday,\s*/i, '')
+          .replace(/,?\s*Price\s+\$[\d.,]+.*$/i, '')
+          .replace(/\s+\$[\d.,]+.*$/, '')
+          .replace(/\s+/g, ' ').trim().slice(0, 52);
+
+        return { score, packPrice, unitPrice, unitType, cleanTitle };
+      }
+
+      function parseBestPriceFromMarkdown(md, query, store, item) {
+        if (!md) return null;
+        const queryWords = query.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+        const allowBulk = store.id === 'sams-sherman';
+        const candidates = [];
+
+        for (const m of md.matchAll(/###\s+\[([^\]]+)\]/g)) {
+          const parsed = parsePriceFromProductLine(m[1], queryWords, allowBulk);
+          if (parsed) candidates.push(parsed);
+        }
+        if (candidates.length === 0) {
+          for (const rawLine of md.split(/\r?\n/)) {
+            if (!/\$\d+\.\d{2}/.test(rawLine)) continue;
+            const clean = normalizeMarkdownLine(rawLine);
+            if (clean.length < 8 || clean.length > 260) continue;
+            const parsed = parsePriceFromProductLine(clean, queryWords, allowBulk);
+            if (parsed) candidates.push(parsed);
+          }
+        }
+        if (!candidates.length) return null;
+        candidates.sort((a, b) => b.score - a.score || a.packPrice - b.packPrice);
+        const best = candidates[0];
+        if (best.score < 0) return null;
+
+        let chosenPrice = best.packPrice, chosenMode = 'flat', detail = fmt(best.packPrice);
+        if (best.unitPrice && best.unitPrice > 0) {
+          if (item.unit === 'lb' && best.unitType === 'lb') { chosenPrice = best.unitPrice; chosenMode = 'unit'; detail = `${fmt(best.unitPrice)}/lb`; }
+          else if (item.unit === 'ea' && best.unitType === 'ea') { chosenPrice = best.unitPrice; chosenMode = 'unit'; detail = `${fmt(best.unitPrice)}/ea`; }
+          else if (item.unit === 'oz' && best.unitType === 'oz') { chosenPrice = best.unitPrice; chosenMode = 'unit'; detail = `${fmt(best.unitPrice)}/oz`; }
+          else { detail = `${fmt(best.packPrice)} (${fmt(best.unitPrice)}/${best.unitType})`; }
+        }
+        return { price: Number(chosenPrice.toFixed(2)), priceMode: chosenMode, productTitle: best.cleanTitle, detail };
+      }
+
+      async function lookupOnlineStorePrice(item, store) {
+        const query = buildGroceryQuery(item.name);
+        const cacheKey = `${store.id}::${query.toLowerCase()}::${item.unit}`;
+        if (priceCache.has(cacheKey)) return priceCache.get(cacheKey);
+        if (inFlightPrices.has(cacheKey)) return inFlightPrices.get(cacheKey);
+
+        const task = (async () => {
+          const encQ = encodeURIComponent(query);
+          const searchHref = (store.searchUrl || 'https://www.google.com/search?q=') + encQ;
+          const attempts = [];
+
+          if (store.liveMode === 'sams') attempts.push({ url: `https://r.jina.ai/https://www.samsclub.com/search?q=${encQ}`, tag: `Online · ${store.name}` });
+          else if (store.liveMode === 'walmart') attempts.push({ url: `https://r.jina.ai/https://www.walmart.com/search?q=${encQ}`, tag: `Online · ${store.name}` });
+          else if (store.liveMode === 'ddg' && store.domain) {
+            attempts.push({ url: `https://r.jina.ai/https://html.duckduckgo.com/html/?q=${encodeURIComponent(`site:${store.domain} ${query} $`)}`, tag: `Online · ${store.name}` });
+            attempts.push({ url: `https://r.jina.ai/https://www.walmart.com/search?q=${encQ}`, tag: 'Online price ref' });
+          } else {
+            attempts.push({ url: `https://r.jina.ai/https://www.walmart.com/search?q=${encQ}`, tag: 'Online price ref' });
+          }
+
+          for (const att of attempts) {
+            try {
+              const md = await fetchText(att.url, 11000);
+              const found = parseBestPriceFromMarkdown(md, query, store, item);
+              if (found) {
+                const res = { ...found, tag: att.tag, query, searchHref };
+                priceCache.set(cacheKey, res);
+                return res;
+              }
+            } catch (_) {}
+          }
+          return null;
+        })().finally(() => { inFlightPrices.delete(cacheKey); });
+
+        inFlightPrices.set(cacheKey, task);
+        return task;
+      }
+
+      function applySavedOrFetchLive(it) {
+        const saved = getSavedPrice(it.name, it.storeId);
+        if (saved) {
+          const scaledP = saved.priceMode === 'flat' ? Number((saved.price * (state.scale || 1)).toFixed(2)) : saved.price;
+          it.price = scaledP;
+          it.basePrice = saved.price;
+          it.priceMode = saved.priceMode;
+          it.priceStatus = 'saved';
+          it.priceSource = 'Your saved price';
+          it.priceSourceUrl = '';
+          it.manualPrice = true;
+          updateRowPriceUi(it);
+          return true;
+        }
+        return false;
+      }
+
+      async function fetchAndApplyLivePrice(item, force = false) {
+        const store = getStore(item.storeId);
+        const token = Date.now() + Math.random();
+        item._req = token;
+        item.priceStatus = 'checking';
+        item.priceSource = `Checking ${store.name}...`;
+        item.priceSourceUrl = (store.searchUrl || 'https://www.google.com/search?q=') + encodeURIComponent(buildGroceryQuery(item.name));
+        updateRowPriceUi(item);
+
+        const found = await lookupOnlineStorePrice(item, store);
+        if (item._req !== token) return;
+        if (item.manualPrice && !force) return;
+
+        if (found) {
+          item.price = found.price;
+          item.basePrice = found.price / (state.scale || 1);
+          item.priceMode = found.priceMode;
+          item.priceStatus = 'live';
+          item.priceSource = `${found.tag}: ${found.productTitle || found.query} (${found.detail})`;
+          item.priceSourceUrl = found.searchHref;
+        } else {
+          item.priceStatus = 'est';
+          item.priceSource = 'No online price found — type your own cost';
+        }
+        updateRowPriceUi(item);
+        renderCosts();
+        saveState();
+      }
+
+      async function fetchLivePricesForAll(items, force = false) {
+        const queue = [...items];
+        await Promise.all([0, 1].map(async () => {
+          while (queue.length) {
+            const it = queue.shift();
+            if (it && (force || !it.manualPrice)) await fetchAndApplyLivePrice(it, force);
+          }
+        }));
+      }
+
+      /* =========================================================
+         5. CALCULATIONS & AISLE CLASSIFICATION
+         ========================================================= */
+      const AISLE_ORDER = ['🥬 Produce', '🥩 Meat & Seafood', '🥛 Dairy & Eggs', '❄️ Frozen', '🥫 Pantry & Dry', '🛒 Other'];
+      const AISLE_RULES = [
+        ['❄️ Frozen', /\b(frozen|ice\s+cream|congelad[oa]s?)\b/i],
+        ['🥫 Pantry & Dry', /\b(broth|stock|bouillon|caldo|consom[eé]|pie\s+crust|peanut\s+butter|almond\s+butter)\b/i],
+        ['🥩 Meat & Seafood', /\b(chicken|rotisserie|beef|steak|skirt|flank|ribeye|sirloin|brisket|chuck|pork|bacon|sausage|chorizo|ham|turkey|lamb|duck|shrimp|salmon|tilapia|fish|tuna|pollo|pechugas?|muslos?|res|carne|cerdo|arrachera|tocino|pescado|camar[oó]n)\b/i],
+        ['🥛 Dairy & Eggs', /\b(milk|butter|cream|half[\s-]+and[\s-]+half|cheese|parmesan|cheddar|mozzarella|yogurt|eggs?|sour\s+cream|crema|mantequilla|queso|leche|huevos?)\b/i],
+        ['🥬 Produce', /\b(onions?|shallots?|scallions?|garlic|carrots?|celery|bell\s+peppers?|tomatoe?s?|potatoe?s?|limes?|lemons?|oranges?|apples?|bananas?|avocados?|mangoe?s?|pineapple|cilantro|parsley|basil|rosemary|thyme|mint|lettuce|spinach|broccoli|cabbage|mushrooms?|zucchini|squash|corn|peas?|jalapeñ?os?|serranos?|poblanos?|habaneros?|chiles?|chilis?|pasillas?|anchos?|guajillos?|mulatos?|tomatillos?|ginger|cebollas?|ajos?|jitomates?|limones?|aguacates?|zanahorias?|papas?|perejil|espinacas?|lechuga)\b/i],
+        ['🥫 Pantry & Dry', /\b(flour|sugar|salt|black\s+pepper|pepper\s+flakes|seasonings?|oil|olive|vinegar|pasta|linguine|spaghetti|fettuccine|penne|noodles?|rice|beans?|lentils?|chickpeas?|tortillas?|bread|buns?|rolls?|sauce|salsa|soy|honey|mustard|cumin|oregano|paprika|cinnamon|nutmeg|vanilla|baking|yeast|cornstarch|water|ice\s+water|wine|beer|chocolate|cocoa|almonds?|peanuts?|walnuts?|pecans?|sesame|raisins?|harina|az[uú]car|sal|pimienta|aceite|vinagre|arroz|frijol|canela|comino)\b/i]
+      ];
+
+      function getAisle(name) {
+        const s = String(name || '');
+        for (const [label, re] of AISLE_RULES) {
+          if (re.test(s)) return label;
+        }
+        return '🛒 Other';
+      }
+
+      const itemSub = (it) => it.priceMode === 'flat' ? (Number(it.price) || 0) : (Number(it.price) || 0) * (Number(it.qty) || 0);
+
+      function itemGrams(it) {
+        const u = UNITS.find(x => x.v === it.unit);
+        if (u && u.g > 0) return (Number(it.qty) || 0) * u.g;
+        if (it.weightNote) {
+          const m = it.weightNote.match(/(\d+(?:\.\d+)?)\s*(lb|lbs|oz|kg|g|gr)\b/i);
+          if (m) {
+            const uu = UNITS.find(x => x.v === UNIT_MAP[m[2].toLowerCase()]);
+            if (uu && uu.g > 0) return parseFloat(m[1]) * uu.g * Math.max(1, Number(it.qty) || 1);
+          }
+        }
+        return 0;
+      }
+
+      function computeSummary() {
+        let sub = 0, grams = 0, bought = 0;
+        const map = {};
+        for (const it of state.items) {
+          const s = itemSub(it);
+          sub += s;
+          grams += itemGrams(it);
+          if (it.checked) bought++;
+          const sid = it.storeId || DEFAULT_STORES[0].id;
+          if (!map[sid]) map[sid] = { store: getStore(sid), items: [], total: 0 };
+          map[sid].items.push(it);
+          map[sid].total += s;
+        }
+        const tax = state.txTax ? sub * 0.0825 : 0;
+        const total = sub + tax;
+        const servings = Math.max(1, Number(state.servings) || 1);
+        const groups = Object.values(map).sort((a, b) => b.total - a.total);
+        return { sub, tax, total, perServing: total / servings, lb: grams / 453.592, bought, count: state.items.length, groups };
+      }
+
+      /* =========================================================
+         6. RENDERING
+         ========================================================= */
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function toast(msg, undoFn = null) {
+        const el = $('toast');
+        lastUndoAction = typeof undoFn === 'function' ? undoFn : null;
+        el.innerHTML = `<span>${esc(msg)}</span>` + (lastUndoAction ? `<button type="button" class="toast-undo" id="btnToastUndo">Undo</button>` : '');
+        if (lastUndoAction) {
+          const uBtn = $('btnToastUndo');
+          if (uBtn) uBtn.addEventListener('click', () => {
+            const fn = lastUndoAction;
+            lastUndoAction = null;
+            el.classList.remove('show');
+            clearTimeout(toastTimer);
+            if (fn) fn();
+          });
+        }
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.classList.remove('show'); lastUndoAction = null; }, lastUndoAction ? 5000 : 2400);
+      }
+
+      function setStatus(type, html) {
+        const el = $('statusBox');
+        if (!html) { el.className = 'status'; el.innerHTML = ''; return; }
+        el.className = `status show ${type}`;
+        el.innerHTML = html;
+      }
+
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+      const storeOptionsCache = new Map();
+      const unitOptionsCache = new Map();
+
+      function storeOptions(selectedId) {
+        const key = selectedId || '';
+        if (storeOptionsCache.has(key)) return storeOptionsCache.get(key);
+        const groups = {};
+        for (const s of getStores()) {
+          const g = s.group || 'My Stores';
+          if (!groups[g]) groups[g] = [];
+          groups[g].push(s);
+        }
+        const html = Object.entries(groups).map(([g, list]) =>
+          `<optgroup label="${esc(g)}">${list.map(s => `<option value="${esc(s.id)}" ${s.id === selectedId ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</optgroup>`
+        ).join('');
+        storeOptionsCache.set(key, html);
+        return html;
+      }
+
+      const unitOptions = (sel) => {
+        const key = sel || '';
+        if (unitOptionsCache.has(key)) return unitOptionsCache.get(key);
+        const html = UNITS.map(u => `<option value="${u.v}" ${u.v === sel ? 'selected' : ''}>${u.l}</option>`).join('');
+        unitOptionsCache.set(key, html);
+        return html;
+      };
+
+      function populateStaticUi() {
+        storeOptionsCache.clear();
+        $('bulkStore').innerHTML = `<option value="">Set one store for all...</option><option value="__auto__">Suggest best store for each</option>${storeOptions('')}`;
+        $('mUnit').innerHTML = unitOptions('ea');
+        $('qUnit').innerHTML = unitOptions('ea');
+        $('mStore').innerHTML = storeOptions('sams-sherman');
+        $('quickGrid').innerHTML = QUICK_FOODS.map((f, i) => `
+          <button type="button" class="quick-tile" data-quick-idx="${i}">
+            <span class="quick-ico" aria-hidden="true">${f.icon}</span>
+            <span>${esc(f.name)}</span>
+          </button>
+        `).join('');
+      }
+
+      function updateVisibility() {
+        const hasItems = state.items.length > 0;
+        $('recipeResults').style.display = hasItems ? 'block' : 'none';
+        $('costsResults').style.display = hasItems ? 'block' : 'none';
+        $('costsEmpty').style.display = hasItems ? 'none' : 'block';
+        $('stickyBar').style.display = (hasItems && activeTab === 'list') ? 'flex' : 'none';
+      }
+
+      function updateRowPriceUi(it) {
+        const card = $('ingredientsList').querySelector(`.ing-card[data-id="${it.id}"]`);
+        if (!card) return;
+        const pInp = card.querySelector('input[data-f="price"]');
+        if (pInp && document.activeElement !== pInp) pInp.value = Number(it.price).toFixed(2);
+        const tag = card.querySelector('.cost-mode-tag');
+        if (tag) tag.textContent = it.priceMode === 'unit' ? '/' + it.unit : 'total';
+        const tot = card.querySelector('.ing-total');
+        if (tot) tot.textContent = fmt(itemSub(it));
+        const btn = card.querySelector('[data-act="refresh-price"]');
+        if (btn) {
+          btn.classList.toggle('loading', it.priceStatus === 'checking');
+          btn.textContent = it.priceStatus === 'checking' ? '...' : 'Check $';
+        }
+        const note = card.querySelector('.price-note');
+        if (note) {
+          note.className = `price-note ${it.priceStatus === 'live' ? 'live' : it.priceStatus === 'saved' ? 'saved' : it.priceStatus === 'checking' ? 'checking' : ''}`;
+          const link = it.priceSourceUrl ? `<a href="${esc(it.priceSourceUrl)}" target="_blank" rel="noopener noreferrer">View ↗</a>` : '';
+          note.innerHTML = `<span class="price-note-txt">${esc(it.priceSource || '')}</span>${link}`;
+          note.style.display = it.priceSource ? 'flex' : 'none';
+        }
+      }
+
+      function renderList() {
+        updateVisibility();
+        $('titleInput').value = state.title;
+        $('servingsInput').value = state.servings;
+        $('metaSub').textContent = `${state.items.length} ${state.items.length === 1 ? 'ingredient' : 'ingredients'} · ${state.servings} servings`;
+
+        document.querySelectorAll('.scale-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.scale) === Number(state.scale)));
+
+        const container = $('ingredientsList');
+        if (state.items.length === 0) { container.innerHTML = ''; return; }
+
+        container.innerHTML = state.items.map(it => {
+          const sub = itemSub(it);
+          const alts = Array.isArray(it.alternatives) ? it.alternatives : [];
+          const altHtml = alts.length ? `
+            <div class="alt-box no-print">
+              <div class="alt-header">
+                <span>Pick one option:</span>
+                <button type="button" class="alt-split-btn" data-act="split-alt">Keep all separate</button>
+              </div>
+              <div class="alt-chips">
+                <button type="button" class="alt-chip active" disabled>${esc(it.name)}</button>
+                ${alts.map((a, idx) => `<button type="button" class="alt-chip" data-act="swap-alt" data-alt-idx="${idx}">${esc(a)}</button>`).join('')}
+              </div>
+            </div>
+          ` : '';
+
+          return `
+            <article class="ing-card ${it.checked ? 'checked' : ''}" data-id="${it.id}">
+              <div class="ing-head">
+                <button type="button" class="chk" data-act="check" aria-label="Check off ${esc(it.name)}">${it.checked ? '✓' : ''}</button>
+                <div class="ing-name-col">
+                  <div class="ing-name">${esc(it.name)}</div>
+                  ${it.weightNote ? `<div class="ing-pack-note">${esc(it.weightNote)}</div>` : ''}
+                </div>
+                <div class="ing-total">${fmt(sub)}</div>
+                <button type="button" class="edit-pill no-print" data-act="edit">Edit</button>
+              </div>
+
+              ${altHtml}
+
+              <div class="ctrl-row">
+                <div>
+                  <label class="mini-lbl">Amount</label>
+                  <div class="stepper">
+                    <button type="button" class="step-btn" data-act="dec" aria-label="Less">−</button>
+                    <input type="number" data-f="qty" step="any" min="0" value="${it.qty}" aria-label="Amount" />
+                    <button type="button" class="step-btn" data-act="inc" aria-label="More">+</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="mini-lbl">Unit</label>
+                  <select class="field-compact" data-f="unit" aria-label="Unit">${unitOptions(it.unit)}</select>
+                </div>
+                <div>
+                  <label class="mini-lbl">Cost ($)</label>
+                  <div class="cost-input-wrap">
+                    <span>$</span>
+                    <input type="number" data-f="price" step="0.01" min="0" value="${Number(it.price).toFixed(2)}" aria-label="Cost USD" />
+                    <span class="cost-mode-tag">${it.priceMode === 'unit' ? '/' + esc(it.unit) : 'total'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="mini-lbl">Store</label>
+                <div class="store-row">
+                  <select data-f="storeId" aria-label="Store">${storeOptions(it.storeId)}</select>
+                  <button type="button" class="check-price-btn ${it.priceStatus === 'checking' ? 'loading' : ''} no-print" data-act="refresh-price">${it.priceStatus === 'checking' ? '...' : 'Check $'}</button>
+                </div>
+                <div class="price-note ${it.priceStatus === 'live' ? 'live' : it.priceStatus === 'saved' ? 'saved' : it.priceStatus === 'checking' ? 'checking' : ''}" style="display:${it.priceSource ? 'flex' : 'none'};">
+                  <span class="price-note-txt">${esc(it.priceSource || '')}</span>
+                  ${it.priceSourceUrl ? `<a href="${esc(it.priceSourceUrl)}" target="_blank" rel="noopener noreferrer">View ↗</a>` : ''}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      let costsDirty = true;
+
+      function renderCosts(forceDom = false) {
+        const s = computeSummary();
+        const hasBudget = state.budget !== null && Number(state.budget) > 0;
+        const budgetDiff = hasBudget ? Number(state.budget) - s.total : 0;
+
+        $('stickyMeta').textContent = `${s.count} ${s.count === 1 ? 'ingredient' : 'ingredients'} · ${s.groups.length} ${s.groups.length === 1 ? 'store' : 'stores'}`;
+        if (hasBudget) {
+          const bCls = budgetDiff >= -0.005 ? 'ok' : 'over';
+          const bTxt = budgetDiff >= -0.005 ? `${fmt(Math.max(0, budgetDiff))} left` : `${fmt(Math.abs(budgetDiff))} over`;
+          $('stickyTotal').innerHTML = `${fmt(s.total)}<span class="sticky-budget ${bCls}">${esc(bTxt)}</span>`;
+        } else {
+          $('stickyTotal').textContent = fmt(s.total);
+        }
+
+        // Skip rebuilding hidden Cost List DOM while typing on Ingredients tab!
+        if (!forceDom && activeTab !== 'costs') {
+          costsDirty = true;
+          return;
+        }
+        costsDirty = false;
+
+        $('kpiTotal').textContent = fmt(s.total);
+        $('kpiTaxSub').textContent = state.txTax ? `Includes ${fmt(s.tax)} tax (8.25%)` : 'Grocery tax 0%';
+        $('kpiServing').textContent = fmt(s.perServing);
+        $('kpiWeightSub').textContent = `${s.lb.toFixed(1)} lb · ${s.bought}/${s.count} checked`;
+        $('txTax').checked = !!state.txTax;
+
+        const bInp = $('budgetInput');
+        if (bInp && document.activeElement !== bInp) bInp.value = hasBudget ? state.budget : '';
+        const bBadge = $('budgetStatus');
+        if (bBadge) {
+          if (hasBudget) {
+            bBadge.style.display = 'inline-block';
+            if (budgetDiff >= -0.005) {
+              bBadge.className = 'budget-pill ok';
+              bBadge.textContent = `✓ ${fmt(Math.max(0, budgetDiff))} left`;
+            } else {
+              bBadge.className = 'budget-pill over';
+              bBadge.textContent = `${fmt(Math.abs(budgetDiff))} over budget`;
+            }
+          } else {
+            bBadge.style.display = 'none';
+          }
+        }
+
+        const box = $('storeGroups');
+        if (s.groups.length === 0) { box.innerHTML = ''; return; }
+
+        const renderRowHtml = (it) => {
+          const wt = it.weightNote ? ` (${it.weightNote})` : '';
+          const alts = Array.isArray(it.alternatives) && it.alternatives.length ? ` · Option: ${it.alternatives.join(', ')}` : '';
+          return `
+            <div class="cost-row ${it.checked ? 'checked' : ''}" data-cost-id="${it.id}">
+              <div style="min-width:0;">
+                <div style="font-weight:700; font-size:15px;">${it.checked ? '✓ ' : ''}${esc(it.name)}</div>
+                <div style="font-size:12.5px; color:var(--text-muted);">${it.qty} ${it.unit}${esc(wt)}${esc(alts)}</div>
+              </div>
+              <div style="font-weight:700; font-size:15.5px; color:var(--primary); font-variant-numeric:tabular-nums;">${fmt(itemSub(it))}</div>
+            </div>
+          `;
+        };
+
+        let visibleTotalCount = 0;
+        const cardsHtml = s.groups.map(g => {
+          const visibleItems = prefs.hideChecked ? g.items.filter(it => !it.checked) : g.items;
+          if (visibleItems.length === 0) return '';
+          visibleTotalCount += visibleItems.length;
+
+          const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(g.store.address || g.store.fullName);
+          let rowsHtml = '';
+          if (prefs.groupAisle) {
+            const byAisle = {};
+            for (const it of visibleItems) {
+              const a = getAisle(it.name);
+              if (!byAisle[a]) byAisle[a] = [];
+              byAisle[a].push(it);
+            }
+            rowsHtml = AISLE_ORDER
+              .filter(a => byAisle[a] && byAisle[a].length)
+              .map(a => `<div class="aisle-head">${a}</div>` + byAisle[a].map(renderRowHtml).join(''))
+              .join('');
+          } else {
+            rowsHtml = visibleItems.map(renderRowHtml).join('');
+          }
+
+          const leftTag = prefs.hideChecked ? ` · ${visibleItems.length} left` : '';
+          return `
+            <div class="store-card">
+              <div class="store-head">
+                <div>
+                  <div class="store-name"><span class="dot" style="background:${g.store.color || '#216843'};"></span><span>${esc(g.store.fullName || g.store.name)}</span></div>
+                  <div class="store-addr">${esc(g.store.address || '')}${esc(leftTag)} · <a href="${mapHref}" target="_blank" rel="noopener noreferrer">Maps ↗</a></div>
+                </div>
+                <div class="store-total">${fmt(g.total)}</div>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+        }).filter(Boolean).join('');
+
+        if (visibleTotalCount === 0 && prefs.hideChecked) {
+          box.innerHTML = `
+            <div class="card empty">
+              <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">✓ All items are in your cart!</div>
+              <div style="margin-bottom:12px;">Every item on your list is checked off.</div>
+              <button type="button" class="btn btn-soft btn-sm" id="btnShowCheckedEmpty">Show checked items</button>
+            </div>
+          `;
+        } else {
+          box.innerHTML = cardsHtml;
+        }
+      }
+
+      function renderStoresTab() {
+        $('savedCount').textContent = savedRecipes.length;
+        $('savedList').innerHTML = savedRecipes.length === 0
+          ? `<div style="font-size:14px; color:var(--text-muted);">No saved recipes yet. Tap <strong>Save</strong> at the top.</div>`
+          : savedRecipes.map(r => `
+              <div class="list-row">
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.title || 'My Recipe')}</div>
+                  <div style="font-size:12.5px; color:var(--text-muted);">${r.items.length} items · ${fmt(r.total)} · ${r.date}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                  <button type="button" class="btn btn-soft btn-sm" data-open-rec="${r.id}">Open</button>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-rec="${r.id}">Remove</button>
+                </div>
+              </div>
+            `).join('');
+
+        $('storeDir').innerHTML = getStores().map(s => {
+          const isCustom = customStores.some(c => c.id === s.id);
+          const mapHref = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address || s.name);
+          return `
+            <div class="list-row">
+              <div style="min-width:0;">
+                <div class="store-name" style="font-size:14.5px;"><span class="dot" style="background:${s.color || '#216843'};"></span><span>${esc(s.fullName || s.name)}</span></div>
+                <div style="font-size:12.5px; color:var(--text-muted);">${esc(s.address || '')}${s.note ? ' · ' + esc(s.note) : ''}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <a class="top-btn" href="${mapHref}" target="_blank" rel="noopener noreferrer" style="min-height:34px; padding:5px 10px; text-decoration:none; display:inline-flex; align-items:center;">Map</a>
+                ${isCustom ? `<button type="button" class="btn btn-danger btn-sm" data-del-store="${s.id}" style="min-height:34px; padding:5px 10px;">Remove</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const pbCount = Object.keys(priceBook).length;
+        const pbEl = $('priceBookInfo');
+        if (pbEl) pbEl.textContent = `${pbCount} ${pbCount === 1 ? 'price' : 'prices'} remembered automatically`;
+      }
+
+      function renderAll(includeStoresTab = false) {
+        renderList();
+        renderCosts();
+        if (includeStoresTab) renderStoresTab();
+        saveState();
+      }
+
+      /* =========================================================
+         7. EXPORTS
+         ========================================================= */
+      function buildExportText() {
+        const s = computeSummary();
+        const out = [`*${state.title || 'Recipe Cost List'}* (${state.servings} servings)`];
+        if (state.url) out.push(state.url);
+        out.push('');
+        for (const g of s.groups) {
+          out.push(`*${g.store.fullName || g.store.name}* — ${fmt(g.total)}`);
+          for (const it of g.items) {
+            const wt = it.weightNote ? ` (${it.weightNote})` : '';
+            const alts = Array.isArray(it.alternatives) && it.alternatives.length ? ` [Option: ${it.alternatives.join(' / ')}]` : '';
+            out.push(`${it.checked ? '✓' : '•'} ${it.qty} ${it.unit}${wt} ${it.name}${alts} — ${fmt(itemSub(it))}`);
+          }
+          out.push('');
+        }
+        if (state.txTax) out.push(`Tax (8.25%): ${fmt(s.tax)}`);
+        out.push(`*TOTAL: ${fmt(s.total)} USD* (${fmt(s.perServing)} per serving)`);
+        if (state.budget !== null && Number(state.budget) > 0) {
+          const diff = Number(state.budget) - s.total;
+          out.push(`Budget: ${fmt(state.budget)} (${diff >= -0.005 ? fmt(Math.max(0, diff)) + ' left' : fmt(Math.abs(diff)) + ' over'})`);
+        }
+        return out.join('\n');
+      }
+
+      async function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(txt); return true; } catch (_) {}
+        }
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+        ta.remove(); return ok;
+      }
+
+      /* =========================================================
+         8. EVENTS
+         ========================================================= */
+      function switchTab(name) {
+        activeTab = name;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        $('tab-' + name).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(b => {
+          const isCur = b.dataset.tab === name;
+          b.classList.toggle('active', isCur);
+          if (isCur) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+        if (name === 'costs' && costsDirty) renderCosts(true);
+        if (name === 'stores') renderStoresTab();
+        updateVisibility();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      window.addEventListener('beforeprint', () => { if (costsDirty) renderCosts(true); });
+
+      document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      $('btnToCosts').addEventListener('click', () => switchTab('costs'));
+
+      // 3-way Add Mode Switcher
+      function setAddMode(mode) {
+        document.querySelectorAll('.mode-tab').forEach(b => {
+          const on = b.dataset.mode === mode;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        $('pane-url').style.display = mode === 'url' ? 'block' : 'none';
+        $('pane-notes').style.display = mode === 'notes' ? 'block' : 'none';
+        $('pane-quick').style.display = mode === 'quick' ? 'block' : 'none';
+        setStatus('', '');
+      }
+      document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => setAddMode(b.dataset.mode)));
+
+      // Mode A: Extract from URL
+      $('btnExtract').addEventListener('click', async () => {
+        const raw = $('urlInput').value.trim();
+        if (!raw) { setStatus('warn', 'Paste a YouTube or recipe link first.'); return; }
+        const btn = $('btnExtract');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Getting ingredients...';
+        setStatus('info', 'Reading recipe link...');
+        try {
+          const res = await extractFromUrl(raw);
+          state.savedId = null;
+          state.title = res.title;
+          state.url = res.sourceUrl;
+          state.servings = res.servings || 4;
+          state.baseServings = state.servings;
+          state.scale = 1;
+          state.items = res.ingredients.map(parseIngredient).filter(Boolean);
+          renderAll();
+          setStatus('success', `Ready! Found <strong>${state.items.length} ingredients</strong> for <strong>${esc(state.title)}</strong>.`);
+          toast(`${state.items.length} ingredients ready`);
+        } catch (err) {
+          setStatus('warn', `${esc(err.message || 'Could not read that link.')} Tap <strong>Paste List</strong> above to paste the ingredients directly.`);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Get Ingredients';
+        }
+      });
+
+      $('urlInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('btnExtract').click(); } });
+
+      // Mode B: Organize Pasted Price-Out Notes or Recipe Text
+      $('btnParseNotes').addEventListener('click', () => {
+        const txt = $('notesInput').value.trim();
+        if (!txt) { setStatus('warn', 'Paste your list or notes first.'); return; }
+        const detectedTitle = detectRecipeHeaderFromText(txt);
+        const filtered = extractIngredientsFromText(txt, detectedTitle);
+        const lines = filtered.length ? filtered : txt.split(/\r?\n/).map(normalizeMarkdownLine).filter(l => !isNonIngredient(l, detectedTitle));
+        const parsed = lines.map(parseIngredient).filter(Boolean);
+        if (!parsed.length) { setStatus('error', 'No ingredients found. Try putting one ingredient on each line.'); return; }
+        state.savedId = null;
+        state.title = detectedTitle || state.title || 'My Recipe';
+        state.servings = 4;
+        state.baseServings = 4;
+        state.scale = 1;
+        state.items = parsed;
+        renderAll();
+        setStatus('success', `Organized <strong>${parsed.length} ingredients</strong> for <strong>${esc(state.title)}</strong>.`);
+        toast(`${parsed.length} ingredients added`);
+      });
+
+      // Mode C: Dynamic 1-Tap Quick-Add Food Tiles + Manual Quick Form
+      function addDynamicItem(name, qty, unit, customPrice) {
+        const hasP = customPrice !== null && !isNaN(customPrice);
+        const meta = guessMeta(name, unit, hasP ? customPrice : null, null);
+        const remembered = !hasP ? getSavedPrice(name, meta.storeId) : null;
+        const finalMode = remembered ? remembered.priceMode : meta.priceMode;
+        const finalPrice = remembered
+          ? (finalMode === 'flat' ? Number((remembered.price * (state.scale || 1)).toFixed(2)) : remembered.price)
+          : meta.price;
+        const newItem = {
+          id: uid(),
+          name: capFirst(name),
+          alternatives: [],
+          baseQty: qty / (state.scale || 1),
+          qty,
+          unit,
+          weightNote: '',
+          storeId: meta.storeId,
+          basePrice: remembered ? remembered.price : (finalPrice / (state.scale || 1)),
+          price: finalPrice,
+          priceMode: finalMode,
+          priceSource: hasP ? 'Entered by you' : (remembered ? 'Your saved price' : ''),
+          priceSourceUrl: '',
+          priceStatus: hasP ? 'edited' : (remembered ? 'saved' : 'est'),
+          manualPrice: hasP || !!remembered,
+          checked: false
+        };
+        if (hasP) rememberUserPrice(newItem);
+        if (!state.title) state.title = 'My Recipe';
+        state.items.push(newItem);
+        renderAll();
+        toast(`Added ${newItem.name} (${state.items.length} total)`);
+      }
+
+      $('quickGrid').addEventListener('click', (e) => {
+        const tile = e.target.closest('[data-quick-idx]');
+        if (!tile) return;
+        const f = QUICK_FOODS[parseInt(tile.dataset.quickIdx, 10)];
+        if (f) addDynamicItem(f.name, f.qty, f.unit, null);
+      });
+
+      $('btnQuickAdd').addEventListener('click', () => {
+        const name = $('qName').value.trim();
+        if (!name) { setStatus('warn', 'Type an ingredient name or tap a food above.'); return; }
+        const qty = Math.max(0.01, parseFloat($('qQty').value) || 1);
+        const unit = $('qUnit').value;
+        const rawP = parseFloat($('qPrice').value);
+        addDynamicItem(name, qty, unit, isNaN(rawP) ? null : Math.max(0, rawP));
+        $('qName').value = '';
+        $('qQty').value = '1';
+        $('qPrice').value = '';
+        setStatus('', '');
+      });
+
+      $('qName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('btnQuickAdd').click(); } });
+
+      // Recipe title, servings, zero-drift scaling (debounced storage on typing)
+      $('titleInput').addEventListener('input', (e) => { state.title = e.target.value; saveStateDebounced(); });
+      $('servingsInput').addEventListener('input', (e) => {
+        state.servings = Math.max(1, parseInt(e.target.value, 10) || 1);
+        state.baseServings = state.servings / (state.scale || 1);
+        $('metaSub').textContent = `${state.items.length} ${state.items.length === 1 ? 'ingredient' : 'ingredients'} · ${state.servings} servings`;
+        renderCosts();
+        saveStateDebounced();
+      });
+
+      document.querySelectorAll('.scale-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const next = Number(b.dataset.scale);
+          if (!state.baseServings) state.baseServings = (state.servings || 4) / (state.scale || 1);
+          state.scale = next;
+          state.servings = Math.max(1, Math.round(state.baseServings * next));
+          state.items.forEach(it => {
+            if (typeof it.baseQty !== 'number') it.baseQty = it.qty;
+            if (typeof it.basePrice !== 'number') it.basePrice = it.price;
+            it.qty = Number((it.baseQty * next).toFixed(2));
+            if (it.priceMode === 'flat' && it.manualPrice) {
+              it.price = Number((it.basePrice * next).toFixed(2));
+            }
+          });
+          renderAll();
+          toast(next === 0.5 ? 'Changed to half recipe' : `Changed to ${next}× recipe`);
+        });
+      });
+
+      // Bulk Store Assign (uses Personal Price Book first, then fetches live online!)
+      $('bulkStore').addEventListener('change', (e) => {
+        const v = e.target.value;
+        if (!v) return;
+        if (v === '__auto__') {
+          state.items.forEach(it => { it.storeId = guessMeta(it.name, it.unit, null, null).storeId; });
+          toast('Best local stores suggested');
+          e.target.value = '';
+          renderAll();
+        } else {
+          const toFetch = [];
+          state.items.forEach(it => {
+            it.storeId = v;
+            it.manualPrice = false;
+            if (!applySavedOrFetchLive(it)) toFetch.push(it);
+          });
+          e.target.value = '';
+          renderAll();
+          if (toFetch.length) {
+            toast(`Checking prices at ${getStore(v).name}...`);
+            fetchLivePricesForAll(toFetch, true);
+          } else {
+            toast(`Applied your saved prices for ${getStore(v).name}`);
+          }
+        }
+      });
+
+      // Inline editing & smart unit-aware stepper controls inside Ingredient Cards
+      $('ingredientsList').addEventListener('input', (e) => {
+        const card = e.target.closest('.ing-card');
+        if (!card) return;
+        const it = state.items.find(x => x.id === card.dataset.id);
+        if (!it) return;
+        const f = e.target.dataset.f;
+        if (f === 'qty') {
+          it.qty = Math.max(0, parseFloat(e.target.value) || 0);
+          it.baseQty = it.qty / (state.scale || 1);
+        } else if (f === 'price') {
+          it.price = Math.max(0, parseFloat(e.target.value) || 0);
+          it.basePrice = it.price / (state.scale || 1);
+          it.manualPrice = true;
+          it.priceStatus = 'edited';
+          it.priceSource = 'Edited by you · saved';
+          rememberUserPrice(it);
+          updateRowPriceUi(it);
+        }
+        const tot = card.querySelector('.ing-total');
+        if (tot) tot.textContent = fmt(itemSub(it));
+        renderCosts();
+        saveStateDebounced();
+      });
+
+      $('ingredientsList').addEventListener('change', (e) => {
+        const card = e.target.closest('.ing-card');
+        if (!card) return;
+        const it = state.items.find(x => x.id === card.dataset.id);
+        if (!it) return;
+        const f = e.target.dataset.f;
+        if (f === 'unit') {
+          it.unit = e.target.value;
+          const tag = card.querySelector('.cost-mode-tag');
+          if (tag) tag.textContent = it.priceMode === 'unit' ? '/' + it.unit : 'total';
+          renderCosts();
+          saveState();
+        } else if (f === 'storeId') {
+          it.storeId = e.target.value;
+          it.manualPrice = false;
+          const usedSaved = applySavedOrFetchLive(it);
+          renderCosts();
+          saveState();
+          if (!usedSaved) fetchAndApplyLivePrice(it, true);
+          else toast(`Used your saved ${getStore(it.storeId).name} price`);
+        }
+      });
+
+      function getSmartStep(it, dir) {
+        const q = Number(it.qty) || 0;
+        if (['g', 'ml'].includes(it.unit)) return (q <= 50 && dir < 0) || q < 50 ? 10 : 25;
+        if (['ea', 'can', 'pkg', 'bag', 'jar', 'bunch'].includes(it.unit)) {
+          return Number.isInteger(q) ? 1 : 0.5;
+        }
+        if (q < 1 || (q === 1 && dir < 0)) return 0.25;
+        if (q < 5) return 0.5;
+        return 1;
+      }
+
+      $('ingredientsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const card = btn.closest('.ing-card');
+        const it = card && state.items.find(x => x.id === card.dataset.id);
+        if (!it) return;
+        const act = btn.dataset.act;
+
+        if (act === 'check') {
+          it.checked = !it.checked;
+          // Instant DOM toggle — no full list rebuild or scroll jump!
+          card.classList.toggle('checked', it.checked);
+          btn.textContent = it.checked ? '✓' : '';
+          renderCosts();
+          saveState();
+        } else if (act === 'inc' || act === 'dec') {
+          const dir = act === 'inc' ? 1 : -1;
+          const step = getSmartStep(it, dir);
+          it.qty = Math.max(0, Number(((Number(it.qty) || 0) + dir * step).toFixed(2)));
+          it.baseQty = it.qty / (state.scale || 1);
+          const qInp = card.querySelector('input[data-f="qty"]');
+          if (qInp) qInp.value = it.qty;
+          const tot = card.querySelector('.ing-total');
+          if (tot) tot.textContent = fmt(itemSub(it));
+          renderCosts();
+          saveState();
+        } else if (act === 'edit') {
+          openItemModal(it);
+        } else if (act === 'refresh-price') {
+          it.manualPrice = false;
+          fetchAndApplyLivePrice(it, true);
+        } else if (act === 'swap-alt') {
+          const idx = parseInt(btn.dataset.altIdx, 10);
+          if (Array.isArray(it.alternatives) && it.alternatives[idx]) {
+            const chosen = it.alternatives[idx];
+            it.alternatives.splice(idx, 1, it.name);
+            it.name = chosen;
+            it.manualPrice = false;
+            const meta = guessMeta(chosen, it.unit, null, it.storeId);
+            it.price = meta.price;
+            it.basePrice = meta.price / (state.scale || 1);
+            it.priceMode = meta.priceMode;
+            renderAll();
+            toast(`Switched to ${chosen}`);
+            fetchAndApplyLivePrice(it, true);
+          }
+        } else if (act === 'split-alt') {
+          if (Array.isArray(it.alternatives) && it.alternatives.length) {
+            const extras = [...it.alternatives];
+            it.alternatives = [];
+            const idx = state.items.findIndex(x => x.id === it.id);
+            const newRows = extras.map(altName => {
+              if (/^\d/.test(altName)) {
+                const p = parseIngredient(altName);
+                if (p) { p.storeId = it.storeId; return p; }
+              }
+              const meta = guessMeta(altName, it.unit, null, it.storeId);
+              return {
+                id: uid(), name: altName, alternatives: [], baseQty: it.baseQty, qty: it.qty, unit: it.unit,
+                weightNote: '', storeId: it.storeId, basePrice: meta.price / (state.scale || 1), price: meta.price, priceMode: meta.priceMode,
+                priceSource: '', priceSourceUrl: '', priceStatus: 'est', manualPrice: false, checked: false
+              };
+            });
+            state.items.splice(idx + 1, 0, ...newRows);
+            renderAll();
+            toast(`Separated into ${newRows.length + 1} items`);
+          }
+        }
+      });
+
+      // Toggle check from Costs tab (zero full-list DOM rebuild!)
+      $('storeGroups').addEventListener('click', (e) => {
+        if (e.target.closest('#btnShowCheckedEmpty')) {
+          prefs.hideChecked = false;
+          savePrefs();
+          applyPrefs();
+          renderCosts();
+          return;
+        }
+        const r = e.target.closest('[data-cost-id]');
+        if (!r) return;
+        const it = state.items.find(x => x.id === r.dataset.costId);
+        if (!it) return;
+        it.checked = !it.checked;
+        const card = $('ingredientsList').querySelector(`.ing-card[data-id="${it.id}"]`);
+        if (card) {
+          card.classList.toggle('checked', it.checked);
+          const chk = card.querySelector('.chk');
+          if (chk) chk.textContent = it.checked ? '✓' : '';
+        }
+        renderCosts();
+        saveState();
+      });
+
+      // Shopping Mode filters & optional calm Budget
+      $('btnHideChecked').addEventListener('click', () => {
+        prefs.hideChecked = !prefs.hideChecked;
+        savePrefs();
+        applyPrefs();
+        renderCosts();
+      });
+      $('btnGroupAisle').addEventListener('click', () => {
+        prefs.groupAisle = !prefs.groupAisle;
+        savePrefs();
+        applyPrefs();
+        renderCosts();
+      });
+      $('budgetInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        state.budget = (!isNaN(v) && v > 0) ? Number(v.toFixed(2)) : null;
+        renderCosts();
+        saveStateDebounced();
+      });
+
+      // Tax & Exports
+      $('txTax').addEventListener('change', (e) => { state.txTax = e.target.checked; renderCosts(); saveState(); });
+      $('btnCopyList').addEventListener('click', async () => {
+        const ok = await copyText(buildExportText());
+        toast(ok ? 'List copied!' : 'Could not copy');
+      });
+      $('btnPrint').addEventListener('click', () => window.print());
+      $('btnCsv').addEventListener('click', () => {
+        const head = ['Ingredient', 'Options', 'Amount', 'Unit', 'Note', 'Store', 'Cost_USD', 'Total_USD', 'Checked'];
+        const rows = state.items.map(i => [
+          i.name, (i.alternatives || []).join(' / '), i.qty, i.unit, i.weightNote || '', getStore(i.storeId).fullName || getStore(i.storeId).name,
+          Number(i.price).toFixed(2), itemSub(i).toFixed(2), i.checked ? 'Yes' : 'No'
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        const blob = new Blob(['\uFEFF' + [head.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u;
+        a.download = (state.title || 'recipe-cost').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv';
+        a.click(); URL.revokeObjectURL(u);
+        toast('CSV file downloaded');
+      });
+
+      // Edit / Add Modal (with live store link sync & Escape key close)
+      function syncModalSearchHref() {
+        const st = getStore($('mStore').value);
+        const nm = $('mName').value.trim();
+        $('btnSearchPrice').href = (st.searchUrl || 'https://www.google.com/search?q=') + encodeURIComponent(buildGroceryQuery(nm));
+      }
+
+      function openItemModal(item) {
+        editingId = item ? item.id : null;
+        $('modalHeading').textContent = item ? 'Edit Ingredient' : 'Add Ingredient';
+        $('mName').value = item ? item.name : '';
+        $('mAlts').value = item && Array.isArray(item.alternatives) ? item.alternatives.join(', ') : '';
+        $('mQty').value = item ? item.qty : 1;
+        $('mUnit').value = item ? item.unit : 'ea';
+        $('mWeight').value = item ? (item.weightNote || '') : '';
+        $('mStore').value = item ? normalizeStoreId(item.storeId) : 'sams-sherman';
+        $('mPrice').value = item ? Number(item.price).toFixed(2) : '';
+        $('mMode').value = item ? item.priceMode : 'flat';
+
+        if (item) {
+          syncModalSearchHref();
+          $('btnSearchPrice').style.display = 'inline-flex';
+          $('btnDeleteModal').style.display = 'inline-flex';
+        } else {
+          $('btnSearchPrice').style.display = 'none';
+          $('btnDeleteModal').style.display = 'none';
+        }
+        $('itemModal').classList.add('open');
+        setTimeout(() => $('mName').focus(), 60);
+      }
+
+      const closeModal = () => $('itemModal').classList.remove('open');
+      $('btnOpenAddModal').addEventListener('click', () => openItemModal(null));
+      $('btnCloseModal').addEventListener('click', closeModal);
+      $('itemModal').addEventListener('click', (e) => { if (e.target === $('itemModal')) closeModal(); });
+      $('mStore').addEventListener('change', syncModalSearchHref);
+      $('mName').addEventListener('input', syncModalSearchHref);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && $('itemModal').classList.contains('open')) closeModal();
+      });
+
+      $('btnSaveModal').addEventListener('click', () => {
+        const name = $('mName').value.trim();
+        if (!name) { toast('Type an ingredient name'); return; }
+        const alternatives = $('mAlts').value.split(',').map(capFirst).filter(Boolean);
+        const parsedQ = parseFloat($('mQty').value);
+        const qty = isNaN(parsedQ) ? 1 : Math.max(0, parsedQ);
+        const unit = $('mUnit').value;
+        const weightNote = $('mWeight').value.trim();
+        const storeId = $('mStore').value;
+        const priceMode = $('mMode').value;
+        const rawP = parseFloat($('mPrice').value);
+        const hasManual = !isNaN(rawP);
+        const price = hasManual ? Math.max(0, rawP) : guessMeta(name, unit, null, storeId).price;
+
+        let target = null, lookup = false;
+        if (editingId) {
+          const it = state.items.find(x => x.id === editingId);
+          if (it) {
+            const storeChanged = it.storeId !== storeId;
+            const priceChanged = Math.abs((Number(it.price) || 0) - price) > 0.001;
+            Object.assign(it, { name, alternatives, qty, baseQty: qty / (state.scale || 1), unit, weightNote, storeId, price, basePrice: price / (state.scale || 1), priceMode });
+            if (priceChanged) {
+              it.manualPrice = true; it.priceStatus = 'edited'; it.priceSource = 'Edited by you · saved';
+              rememberUserPrice(it);
+            } else if (storeChanged) {
+              it.manualPrice = false;
+              if (!applySavedOrFetchLive(it)) lookup = true;
+            }
+            target = it;
+          }
+        } else {
+          const remembered = !hasManual ? getSavedPrice(name, storeId) : null;
+          const initMode = remembered ? remembered.priceMode : priceMode;
+          const initP = remembered
+            ? (initMode === 'flat' ? Number((remembered.price * (state.scale || 1)).toFixed(2)) : remembered.price)
+            : price;
+          target = {
+            id: uid(), name, alternatives, qty, baseQty: qty / (state.scale || 1), unit, weightNote, storeId,
+            basePrice: remembered ? remembered.price : (initP / (state.scale || 1)), price: initP, priceMode: initMode,
+            priceSource: hasManual ? 'Entered by you · saved' : (remembered ? 'Your saved price' : ''),
+            priceSourceUrl: '',
+            priceStatus: hasManual ? 'edited' : (remembered ? 'saved' : 'est'),
+            manualPrice: hasManual || !!remembered, checked: false
+          };
+          if (hasManual) rememberUserPrice(target);
+          state.items.push(target);
+          if (!hasManual && !remembered) lookup = true;
+        }
+        closeModal();
+        renderAll();
+        if (lookup && target) fetchAndApplyLivePrice(target, true);
+        toast(editingId ? 'Saved' : 'Added');
+      });
+
+      $('btnDeleteModal').addEventListener('click', () => {
+        if (!editingId) return;
+        const idx = state.items.findIndex(x => x.id === editingId);
+        if (idx < 0) return;
+        const removed = state.items[idx];
+        state.items.splice(idx, 1);
+        closeModal();
+        renderAll();
+        toast(`Removed ${removed.name}`, () => {
+          state.items.splice(Math.min(idx, state.items.length), 0, removed);
+          renderAll();
+          toast(`Restored ${removed.name}`);
+        });
+      });
+
+      // Calm 2-Tap Clear (with Undo!) & Deduplicated Save
+      $('btnSave').addEventListener('click', () => {
+        if (!state.items.length) { toast('Add ingredients first'); return; }
+        const s = computeSummary();
+        const titleClean = state.title.trim() || 'My Recipe';
+        const existingIdx = state.savedId
+          ? savedRecipes.findIndex(r => r.id === state.savedId)
+          : savedRecipes.findIndex(r => (r.title || '').toLowerCase() === titleClean.toLowerCase());
+
+        const recId = existingIdx >= 0 ? savedRecipes[existingIdx].id : uid();
+        state.savedId = recId;
+        const payload = {
+          id: recId, title: titleClean, url: state.url || '', servings: state.servings, baseServings: state.baseServings || state.servings,
+          scale: state.scale, txTax: state.txTax, budget: state.budget, items: JSON.parse(JSON.stringify(state.items)), total: s.total,
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+        };
+
+        if (existingIdx >= 0) {
+          savedRecipes.splice(existingIdx, 1);
+          savedRecipes.unshift(payload);
+        } else {
+          savedRecipes.unshift(payload);
+        }
+        savedRecipes = savedRecipes.slice(0, 25);
+        saveRecipes();
+        saveState();
+        renderStoresTab();
+        toast(existingIdx >= 0 ? 'Saved recipe updated' : 'Saved to Stores tab');
+      });
+
+      $('btnClear').addEventListener('click', () => {
+        const btn = $('btnClear');
+        if (state.items.length && !btn.classList.contains('confirm-clear')) {
+          btn.classList.add('confirm-clear');
+          btn.textContent = 'Clear all?';
+          clearTimeout(clearConfirmTimer);
+          clearConfirmTimer = setTimeout(() => { btn.classList.remove('confirm-clear'); btn.textContent = 'Clear'; }, 3500);
+          return;
+        }
+        clearTimeout(clearConfirmTimer);
+        btn.classList.remove('confirm-clear');
+        btn.textContent = 'Clear';
+        const backup = JSON.parse(JSON.stringify(state));
+        state = { savedId: null, title: '', url: '', servings: 4, baseServings: 4, scale: 1, txTax: false, budget: null, items: [] };
+        $('urlInput').value = '';
+        $('notesInput').value = '';
+        setStatus('', '');
+        renderAll();
+        toast('List cleared', backup.items.length ? () => {
+          state = backup;
+          renderAll();
+          toast('List restored');
+        } : null);
+      });
+
+      // Saved recipes & custom stores
+      $('savedList').addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-open-rec]');
+        if (openBtn) {
+          const r = savedRecipes.find(x => x.id === openBtn.dataset.openRec);
+          if (r) {
+            state = {
+              savedId: r.id,
+              title: r.title,
+              url: r.url || '',
+              servings: r.servings || 4,
+              baseServings: r.baseServings || r.servings || 4,
+              scale: r.scale || 1,
+              txTax: !!r.txTax,
+              budget: (r.budget !== null && r.budget !== undefined && Number(r.budget) > 0) ? Number(r.budget) : null,
+              items: sanitizeItems(JSON.parse(JSON.stringify(r.items)))
+            };
+            $('urlInput').value = state.url;
+            renderAll();
+            switchTab('list');
+            toast(`Opened ${state.title}`);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-rec]');
+        if (delBtn) {
+          const idx = savedRecipes.findIndex(x => x.id === delBtn.dataset.delRec);
+          if (idx >= 0) {
+            const removedRec = savedRecipes[idx];
+            savedRecipes.splice(idx, 1);
+            saveRecipes();
+            renderStoresTab();
+            toast(`Removed ${removedRec.title}`, () => {
+              savedRecipes.splice(Math.min(idx, savedRecipes.length), 0, removedRec);
+              saveRecipes();
+              renderStoresTab();
+              toast(`Restored ${removedRec.title}`);
+            });
+          }
+        }
+      });
+
+      $('btnAddStore').addEventListener('click', () => {
+        const name = $('newStoreName').value.trim();
+        if (!name) { toast('Type a store name'); return; }
+        const city = $('newStoreCity').value.trim();
+        const addr = $('newStoreAddr').value.trim();
+        const colors = ['#216843', '#6D28D9', '#0F766E', '#B45309', '#BE185D'];
+        customStores.push({
+          id: 'cs_' + uid(), name, fullName: city ? `${name} (${city})` : name, group: 'My Custom Stores',
+          address: addr || city, note: 'Custom store', color: colors[customStores.length % colors.length],
+          domain: '', liveMode: 'ref', searchUrl: `https://www.google.com/search?q=${encodeURIComponent(name + ' ')}`
+        });
+        saveStores();
+        $('newStoreName').value = ''; $('newStoreCity').value = ''; $('newStoreAddr').value = '';
+        populateStaticUi();
+        renderAll(true);
+        toast(`Added ${name}`);
+      });
+
+      $('storeDir').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-store]');
+        if (!del) return;
+        const id = del.dataset.delStore;
+        customStores = customStores.filter(s => s.id !== id);
+        state.items.forEach(it => { if (it.storeId === id) it.storeId = 'brookshires'; });
+        saveStores();
+        populateStaticUi();
+        renderAll(true);
+        toast('Store removed');
+      });
+
+      // Settings & Backup (Large Text, Personal Price Book Reset, JSON Backup & Restore with Undo)
+      $('chkLargeText').addEventListener('change', (e) => {
+        prefs.largeText = e.target.checked;
+        savePrefs();
+        applyPrefs();
+        toast(prefs.largeText ? 'Large text turned on' : 'Normal text restored');
+      });
+
+      $('btnResetPriceBook').addEventListener('click', () => {
+        const count = Object.keys(priceBook).length;
+        if (count === 0) { toast('No saved prices to reset'); return; }
+        const oldBook = JSON.parse(JSON.stringify(priceBook));
+        priceBook = {};
+        savePriceBook();
+        renderStoresTab();
+        toast(`Cleared ${count} saved ${count === 1 ? 'price' : 'prices'}`, () => {
+          priceBook = oldBook;
+          savePriceBook();
+          renderStoresTab();
+          toast('Saved prices restored');
+        });
+      });
+
+      $('btnBackup').addEventListener('click', () => {
+        const bundle = {
+          app: 'Recipe Cost',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          current: state,
+          savedRecipes,
+          customStores,
+          priceBook,
+          prefs
+        };
+        const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json;charset=utf-8;' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u;
+        a.download = `recipe-cost-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(u);
+        toast('Backup downloaded');
+      });
+
+      $('btnRestore').addEventListener('click', () => {
+        $('restoreFileInput').value = '';
+        $('restoreFileInput').click();
+      });
+
+      $('restoreFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const data = JSON.parse(text);
+          if (!data || typeof data !== 'object' || (!data.current && !Array.isArray(data.savedRecipes) && !data.priceBook)) {
+            toast('That file is not a Recipe Cost backup');
+            return;
+          }
+          const prevSnap = {
+            state: JSON.parse(JSON.stringify(state)),
+            savedRecipes: JSON.parse(JSON.stringify(savedRecipes)),
+            customStores: JSON.parse(JSON.stringify(customStores)),
+            priceBook: JSON.parse(JSON.stringify(priceBook)),
+            prefs: JSON.parse(JSON.stringify(prefs))
+          };
+
+          if (Array.isArray(data.customStores)) customStores = data.customStores;
+          if (Array.isArray(data.savedRecipes)) {
+            savedRecipes = data.savedRecipes.map(r => ({ ...r, items: sanitizeItems(r.items) }));
+          }
+          if (data.priceBook && typeof data.priceBook === 'object') priceBook = data.priceBook;
+          if (data.prefs && typeof data.prefs === 'object') prefs = { ...prefs, ...data.prefs };
+          if (data.current && typeof data.current === 'object') {
+            state = {
+              savedId: data.current.savedId || null,
+              title: data.current.title || '',
+              url: data.current.url || '',
+              servings: Number(data.current.servings) || 4,
+              baseServings: Number(data.current.baseServings) || Number(data.current.servings) || 4,
+              scale: Number(data.current.scale) || 1,
+              txTax: !!data.current.txTax,
+              budget: (data.current.budget !== null && Number(data.current.budget) > 0) ? Number(data.current.budget) : null,
+              items: sanitizeItems(data.current.items)
+            };
+          }
+          saveStores(); saveRecipes(); savePriceBook(); savePrefs(); saveState();
+          applyPrefs(); populateStaticUi(); renderAll(true);
+          toast('Backup restored', () => {
+            state = prevSnap.state; savedRecipes = prevSnap.savedRecipes;
+            customStores = prevSnap.customStores; priceBook = prevSnap.priceBook; prefs = prevSnap.prefs;
+            saveStores(); saveRecipes(); savePriceBook(); savePrefs(); saveState();
+            applyPrefs(); populateStaticUi(); renderAll(true);
+            toast('Previous data restored');
+          });
+        } catch (_) {
+          toast('Could not read backup file');
+        }
+      });
+
+      /* =========================================================
+         9. INIT
+         ========================================================= */
+      loadStorage();
+      applyPrefs();
+      populateStaticUi();
+      renderAll(true);
+    })();
+  </script>
+</body>
+</html>
